@@ -222,6 +222,19 @@ textarea{min-height:90px}
 }
 </style>
 <link rel="stylesheet" href="site-extras.css">
+
+<style id="nm-drone-styles">
+#nmDroneDock{position:fixed;z-index:9998;right:clamp(10px,3vw,34px);top:72%;width:132px;height:100px;pointer-events:none;transform:translate3d(0,0,0);transition:top 2.2s cubic-bezier(.2,.7,.2,1),left 2.2s cubic-bezier(.2,.7,.2,1),right 2.2s cubic-bezier(.2,.7,.2,1)}
+#nmDroneCraft{position:absolute;left:15px;top:23px;width:104px;height:58px;filter:drop-shadow(0 9px 9px #000b);animation:nmDroneBob 2.8s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+#nmDroneCraft .rotor{transform-box:fill-box;transform-origin:center;animation:nmRotor .11s linear infinite}#nmDroneCraft .redlight{animation:nmBlink 1.3s ease-in-out infinite alternate}
+@keyframes nmDroneBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}@keyframes nmRotor{to{transform:rotate(360deg)}}@keyframes nmBlink{to{opacity:.28}}
+#nmDroneBubble{position:absolute;right:0;bottom:88px;max-width:min(260px,75vw);width:max-content;background:linear-gradient(145deg,#18222d,#080c12);border:1px solid #aebdca;border-left:3px solid #d6283d;color:#f4f7fa;padding:10px 13px;border-radius:11px;box-shadow:0 10px 30px #0009;font:700 12px/1.45 system-ui,sans-serif;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+#nmDroneBubble.show{opacity:1;transform:translateY(0);pointer-events:auto;cursor:pointer}#nmDroneBubble:after{content:"";position:absolute;right:22px;bottom:-7px;width:12px;height:12px;background:#080c12;border-right:1px solid #aebdca;border-bottom:1px solid #aebdca;transform:rotate(45deg)}
+#nmDroneControls{position:fixed;z-index:9999;right:12px;bottom:12px;display:flex;gap:6px;align-items:center}#nmDroneControls button{background:#101820ed;color:#eef4f8;border:1px solid #657586;border-radius:20px;padding:7px 10px;font:700 10px system-ui;letter-spacing:.04em;box-shadow:0 4px 14px #0007;cursor:pointer}#nmDroneControls button:focus-visible,#nmDroneCraft:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){#nmDroneDock{width:112px;height:84px}#nmDroneCraft{width:90px;height:50px;left:10px;top:20px}#nmDroneBubble{bottom:76px;font-size:11px;max-width:220px}#nmDroneControls{bottom:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){#nmDroneCraft,#nmDroneCraft .rotor,#nmDroneCraft .redlight{animation:none!important}#nmDroneDock,#nmDroneBubble{transition:none!important}}
+</style>
+
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
@@ -612,4 +625,43 @@ if(auth){auth.onAuthStateChanged(async user=>{
 });}
 </script>
 <script src="site-extras.js"></script>
+
+<div id="nmDroneDock" aria-live="polite">
+ <div id="nmDroneBubble" role="status">WELCOME TO NO MERCY, SOLDIER.</div>
+ <svg id="nmDroneCraft" viewBox="0 0 220 120" role="button" tabindex="0" aria-label="NM visitor drone. Activate for another message." xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#9aa8b5" stroke-width="5" stroke-linecap="round"><path d="M42 47 82 59M178 47 138 59M48 82 83 68M172 82 137 68"/><path class="rotor" d="M12 40h58M150 40h58M18 88h50M152 88h50" stroke="#d6e0e8" stroke-width="3"/></g>
+  <g fill="#151d26" stroke="#81909d" stroke-width="3"><ellipse cx="110" cy="63" rx="54" ry="28"/><path d="m77 47 33-18 33 18-9 34H86z"/><path d="m93 38 17-10 17 10-5 9H98z"/><path d="m83 79-12 15 24-6m42-9 12 15-24-6"/></g>
+  <path d="M88 57h44l-7 15H95z" fill="#273541" stroke="#d6283d" stroke-width="2"/><text x="110" y="68" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" font-family="Arial">NM</text>
+  <circle class="redlight" cx="61" cy="63" r="5" fill="#ff263e"/><circle class="redlight" cx="159" cy="63" r="5" fill="#ff263e"/><circle cx="110" cy="92" r="4" fill="#d6283d"/>
+ </svg>
+</div>
+<div id="nmDroneControls"><button type="button" id="nmDroneSound" aria-pressed="false">SOUND: OFF</button></div>
+<script id="nm-drone-script">
+(()=>{
+ const dock=document.getElementById('nmDroneDock'),craft=document.getElementById('nmDroneCraft'),bubble=document.getElementById('nmDroneBubble'),soundBtn=document.getElementById('nmDroneSound');
+ if(!dock||!craft||!bubble||!soundBtn)return;
+ const messages=[
+  {t:'Wanna join our clan? Apply and become part of NO MERCY.',go:'members'},
+  {t:'Go to the Visitors page and give us a like! Show the squad some love.',go:'visitors'},
+  {t:'We just LOVE Call of Duty: Mobile. See you on the battlefield!',go:'tournaments'},
+  {t:'NO MERCY. NO. 1 CLAN. Check out the squad!',go:'members'},
+  {t:'Need a look around? Visit the NM Visitor Hub and say hello.',go:'visitors'}
+ ];
+ let audio=null,osc=null,gain=null,filter=null,soundOn=false,hideTimer=0,moveTimer=0;
+ function say(text,go){bubble.textContent=text;bubble.dataset.go=go||'';bubble.classList.add('show');clearTimeout(hideTimer);hideTimer=setTimeout(()=>bubble.classList.remove('show'),6500)}
+ function move(){const maxX=Math.max(8,window.innerWidth-145),maxY=Math.max(125,window.innerHeight-170);const x=12+Math.random()*maxX,y=105+Math.random()*Math.max(20,maxY-105);dock.style.left=x+'px';dock.style.right='auto';dock.style.top=y+'px';}
+ function nextMessage(){const m=messages[Math.floor(Math.random()*messages.length)];say(m.t,m.go)}
+ function startAudio(){if(soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();osc=audio.createOscillator();filter=audio.createBiquadFilter();gain=audio.createGain();osc.type='sawtooth';osc.frequency.value=92;filter.type='lowpass';filter.frequency.value=210;gain.gain.value=.0001;osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);osc.start();audio.resume();gain.gain.setTargetAtTime(.018,audio.currentTime,.7);soundOn=true;soundBtn.textContent='SOUND: ON';soundBtn.setAttribute('aria-pressed','true');}
+ function stopAudio(){if(!audio)return;gain.gain.setTargetAtTime(.0001,audio.currentTime,.18);soundOn=false;soundBtn.textContent='SOUND: OFF';soundBtn.setAttribute('aria-pressed','false');setTimeout(()=>{try{osc.stop();audio.close()}catch(e){}audio=null},900)}
+ soundBtn.addEventListener('click',()=>soundOn?stopAudio():startAudio());
+ craft.addEventListener('click',nextMessage);craft.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextMessage()}});
+ bubble.addEventListener('click',()=>{const page=bubble.dataset.go;if(page&&typeof window.showPage==='function')window.showPage(page)});
+ // First-visit welcome; no audio is played automatically.
+ setTimeout(()=>say('WELCOME TO NO MERCY! Glad you made it, soldier. NO MERCY. NO. 1 CLAN.','visitors'),1400);
+ moveTimer=setInterval(()=>{move();if(Math.random()<.62)nextMessage()},11500);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopAudio()});
+ window.addEventListener('beforeunload',()=>{if(soundOn)stopAudio()});
+})();
+</script>
+
 </body></html>
