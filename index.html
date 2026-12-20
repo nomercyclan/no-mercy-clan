@@ -123,6 +123,7 @@ body[data-theme] #home .hero{background-image:linear-gradient(90deg,rgba(3,7,12,
 #home .hero:before{background:linear-gradient(90deg,rgba(2,5,9,.62) 0%,rgba(2,5,9,.22) 42%,rgba(2,5,9,.03) 78%),linear-gradient(0deg,rgba(2,5,9,.28),transparent 48%),radial-gradient(ellipse at 50% 45%,transparent 25%,rgba(0,0,0,.24) 100%)!important}
 @media(max-width:650px){#home .hero .battlefield-layer{object-position:54% center!important;transform:scale(1.045)!important}}
 </style>
+<link rel="stylesheet" href="site-extras.css">
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
@@ -176,6 +177,7 @@ body[data-theme] #home .hero{background-image:linear-gradient(90deg,rgba(3,7,12,
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-functions-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyAaWBsWEuU40n3RERKI934l6rSrfiD2xvE",authDomain:"no-mercy-clan.firebaseapp.com",projectId:"no-mercy-clan",storageBucket:"no-mercy-clan.firebasestorage.app",messagingSenderId:"674558888740",appId:"1:674558888740:web:8c04fa4cfaa9c7a85a41b1"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){console.error('Firebase setup error',e);}
@@ -196,9 +198,9 @@ let leaderProfiles={};
 const KEYS={members:'nm2_members',scrims:'nm2_scrims',news:'nm2_news',media:'nm2_media',tournaments:'nm2_tournaments',theme:'nm2_theme',copy:'nm2_homecopy',slogan:'nm2_homeslogan',wallpaper:'nm2_wallpaper'};
 const emptyTournament=()=>({players:[],fixtures:[],results:{}});
 let currentWallpaper=load(KEYS.wallpaper,'');
-let data={members:load(KEYS.members,[]),scrims:load(KEYS.scrims,[]),news:load(KEYS.news,[]),media:load(KEYS.media,[]),tournaments:{sniper:emptyTournament(),smg:emptyTournament()}};save(KEYS.tournaments,data.tournaments);
-// A fresh v2 tournament store deliberately starts empty; no old fixture/result data is imported.
-if(!data.tournaments||!data.tournaments.sniper||!data.tournaments.smg){data.tournaments={sniper:emptyTournament(),smg:emptyTournament()};save(KEYS.tournaments,data.tournaments)}
+let data={members:load(KEYS.members,[]),scrims:load(KEYS.scrims,[]),news:load(KEYS.news,[]),media:load(KEYS.media,[]),tournaments:load(KEYS.tournaments,{sniper:emptyTournament(),smg:emptyTournament()})};
+// Keep existing local tournament data; only use empty values when no valid local data exists.
+if(!data.tournaments||!data.tournaments.sniper||!data.tournaments.smg){data.tournaments={sniper:emptyTournament(),smg:emptyTournament()}}
 let signedLeader='',tourneyTab='fixtures';function load(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('This browser storage is full. Remove large media uploads and try again.')}cloudWrite(k,v)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function initials(n){return String(n).split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()}
 function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='tournaments')renderTournament();if(id==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));window.showPage=showPage;
 async function login(){const n=document.getElementById('leaderLogin').value,p=document.getElementById('leaderPass').value,msg=document.getElementById('loginMessage');if(!cloudReady){msg.textContent='Cloud login is unavailable. Check Firebase setup.';msg.className='small error';return}if(!n||!LOGIN_EMAILS[n]){msg.textContent='Select a valid leadership account.';msg.className='small error';return}try{const cred=await auth.signInWithEmailAndPassword(LOGIN_EMAILS[n],p);if(cred.user.uid!==ROLE_UIDS[n]){await auth.signOut();throw new Error('This account does not match the selected leader.')}authUser=cred.user;signedLeader=n;document.getElementById('loginPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('welcomeLeader').textContent=n+' // COMMAND ACCESS';document.getElementById('leaderPass').value='';applyPermissions();await loadCloudData();await loadLeaderProfiles();renderAdmin();await loadRecruitApplications();}catch(e){msg.textContent=e.code==='auth/invalid-credential'?'Leader name or password is incorrect.':(e.message||'Login failed.');msg.className='small error'}}
@@ -273,7 +275,7 @@ function removeNews(i){if(!requireLeader('news'))return;data.news.splice(i,1);sa
 async function uploadMedia(){if(!requireLeader('media'))return;const input=document.getElementById('mediaFile');const f=input.files[0];const title=document.getElementById('mediaTitle').value.trim()||'NO MERCY MEDIA';if(!f)return alert('Choose a photo or video first.');const isVideo=(f.type||'').toLowerCase().startsWith('video/');const isImage=(f.type||'').toLowerCase().startsWith('image/');if(!isVideo&&!isImage)return alert('This file type is not supported. Please choose a JPG, PNG, WEBP, MP4 or WEBM file.');try{const uploaded=await uploadToCloudinary(f,'clan-media');const mediaType=uploaded.resource_type==='video'?'video/'+(uploaded.format||'mp4'):(f.type||'image/'+(uploaded.format||'jpeg'));data.media.unshift({title,type:mediaType,url:uploaded.secure_url});save(KEYS.media,data.media);document.getElementById('mediaTitle').value='';input.value='';renderAll();renderAdmin();alert('Media uploaded successfully to the NO MERCY gallery.');}catch(e){alert('Media upload failed: '+e.message+' If this is a video, confirm the nm_clan_uploads preset allows unsigned video uploads and MP4/WEBM formats.')}}
 async function removeMedia(i){if(!requireLeader('media'))return;data.media.splice(i,1);save(KEYS.media,data.media);renderAll();renderAdmin()}
 function defaultWallpaperData(){
-return 'assets/no-mercy-wallpaper.gif';
+return 'no-mercy-wallpaper.gif';
 }
 function applyWallpaper(){
 const url=currentWallpaper||defaultWallpaperData();
@@ -329,5 +331,5 @@ function render(){renderAll();renderTournament();if(signedLeader)renderAdmin()}r
 if(db){loadCloudData().then(()=>{renderAll();startCloudWatch()}).catch(console.warn)}
 if(auth){auth.onAuthStateChanged(async user=>{authUser=user||null;if(!user){signedLeader='';return}const entry=Object.entries(ROLE_UIDS).find(([name,uid])=>uid===user.uid);if(!entry){await auth.signOut();return}signedLeader=entry[0];document.getElementById('loginPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('welcomeLeader').textContent=signedLeader+' // COMMAND ACCESS';applyPermissions();await loadCloudData();await loadLeaderProfiles();renderAdmin()})}
 </script>
-
+<script src="site-extras.js"></script>
 </body></html>

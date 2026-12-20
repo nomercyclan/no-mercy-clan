@@ -1,0 +1,30 @@
+.nm-extras{margin-top:16px}
+.nm-requirements{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+.nm-video-link{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0c131c;border:1px solid #344252;padding:12px;margin:9px 0}
+.nm-video-link strong{display:block;font:800 14px 'Barlow Condensed';letter-spacing:.5px}
+.nm-video-link a{white-space:nowrap}
+#nmStats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#nmStats span{background:#0d141d;border:1px solid #344252;color:#b9c6d3;padding:8px 10px;font:700 11px 'Barlow Condensed';letter-spacing:.6px}
+#nmStats button{padding:8px 11px}
+#nmWelcome{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100vw - 28px));z-index:30}
+#nmWelcomeToggle{display:block;margin-left:auto;border-radius:28px;box-shadow:0 10px 32px #000b}
+#nmWelcomePanel{margin-top:10px;background:#0b1119f5;border:1px solid #e42d4388;box-shadow:0 18px 50px #000c;backdrop-filter:blur(14px);padding:14px}
+#nmWelcomePanel[hidden]{display:none}
+#nmWelcomePanel h2{font:800 18px 'Barlow Condensed';margin:0 0 8px}
+#nmWelcomeMessages{height:170px;overflow:auto;background:#080e15;border:1px solid #344252;padding:10px;font-size:12px;line-height:1.55}
+#nmWelcomeMessages p{margin:0 0 10px}
+#nmWelcomeMessages .nm-user{text-align:right;color:#9edff2}
+#nmWelcomeForm{display:flex;gap:7px;margin-top:9px}
+#nmWelcomeForm input{min-width:0}
+#nmWelcomeForm button{flex:none}
+.nm-quicklinks{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.nm-quicklinks button{background:#121a24;border:1px solid #455567;color:#cbd5df;padding:7px 9px;font:700 10px 'Barlow Condensed';letter-spacing:.6px}
+.nm-preview-change{background:#0c131c;border:1px solid #344252;padding:12px;margin:8px 0}
+.nm-preview-change strong{display:block;color:#9edff2;font:800 12px 'Barlow Condensed';letter-spacing:.8px;margin-bottom:5px}
+.nm-preview-change pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;color:#f4f6f9;font:12px/1.5 Inter,Arial,sans-serif;margin:0}
+@media(max-width:600px){
+  #nmWelcome{right:10px;bottom:10px;width:min(330px,calc(100vw - 20px))}
+  #nmWelcomeMessages{height:140px}
+  .nm-video-link{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){#nmWelcomePanel{scroll-behavior:auto}}
