@@ -115,6 +115,7 @@ body[data-theme] #home .hero{background-image:linear-gradient(90deg,rgba(3,7,12,
 #home .hero .actions{gap:7px!important;margin-top:12px!important;}
 #home .hero .actions .btn{min-width:0!important;min-height:38px!important;padding:9px 11px!important;font-size:10px!important;}
 @media(max-width:650px){#home .hero{min-height:calc(100svh - 155px)!important;padding:16px!important;}#home .hero .battlefield-layer{object-position:center center!important;}#home .hero .hero-copy{max-width:290px!important;padding:10px 12px!important;}#home .hero h1{font-size:clamp(44px,12vw,64px)!important;}#home .hero .actions{display:flex!important;flex-wrap:wrap!important;max-width:270px!important;}#home .hero .actions .btn{width:auto!important;flex:1 1 125px!important;}}
+.nm-flag{font-size:22px;line-height:1;filter:drop-shadow(0 2px 5px #000b);margin-left:-5px;flex:none}
 </style>
 
 <style id="nm-ghost-model-styles">
@@ -125,7 +126,7 @@ body[data-theme] #home .hero{background-image:linear-gradient(90deg,rgba(3,7,12,
 @media(max-width:600px){#nmPatrol{width:104px!important;height:146px!important;bottom:6px!important}#nmPatrol .nm-bubble{bottom:137px;min-width:160px;max-width:205px}}
 </style>
 </head><body>
-<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
+<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><span class="nm-flag" title="South Africa" aria-label="South African flag">🇿🇦</span><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
 <section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button></div></div></div><div class="section-head"><h2>Clan operations</h2><p>One clan. One standard.</p></div><div class="grid"><div class="tile"><div class="num">01 //</div><h3>THE SQUAD</h3><p>Meet the players who represent NO MERCY.</p></div><div class="tile"><div class="num">02 //</div><h3>COMPETITION</h3><p>Championships, fixtures, scores and standings.</p></div><div class="tile"><div class="num">03 //</div><h3>WAR ROOM</h3><p>Scrims, matchups and clan results.</p></div><div class="tile"><div class="num">04 //</div><h3>MEDIA UNIT</h3><p>Photos, clips, posters and clan highlights.</p></div></div><div class="section-head"><h2>Latest announcements</h2><button class="btn ghost" onclick="showPage('announcements')">All notices</button></div><div id="homeNews" class="grid"></div><div class="section-head"><h2>NM Moments</h2><p>Latest clan photos & combat clips</p><button class="btn ghost" onclick="showPage('media')">Open media gallery</button></div><div id="homeMoments" class="media-grid"></div><div class="panel" style="margin-top:18px"><h2>Official clan TikTok</h2><p class="muted">Follow the NO MERCY action.</p><a class="btn" href="https://www.tiktok.com/@.oercyclan" target="_blank" rel="noopener">@.oercyclan ↗</a></div></section>
 <section id="members" class="page"><div class="section-head"><h2>Clan members</h2><p>Every name represents the squad.</p></div><div id="memberList" class="member-grid"></div></section>
@@ -347,17 +348,20 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();
  const camera=new THREE.PerspectiveCamera(32,138/190,.01,100); camera.position.set(0,1.35,4.2);
- scene.add(new THREE.HemisphereLight(0xd8edff,0x202936,2.1));
- const key=new THREE.DirectionalLight(0xffffff,3.0);key.position.set(2,4,3);scene.add(key);
- const rim=new THREE.DirectionalLight(0x62cfff,2.2);rim.position.set(-3,2,-2);scene.add(rim);
+ scene.add(new THREE.HemisphereLight(0xd8edff,0x202936,0.95));
+ const key=new THREE.DirectionalLight(0xffffff,1.65);key.position.set(2,4,3);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x62cfff,0.65);rim.position.set(-3,2,-2);scene.add(rim);
  const root=new THREE.Group();scene.add(root);
  let mixer=null,actions={},active=null,last=0;
  function play(name){const next=actions[name]||Object.entries(actions).find(([k])=>k.toLowerCase()===name.toLowerCase())?.[1];if(!next||active===next)return;if(active)active.fadeOut(.25);active=next;active.reset().fadeIn(.25).play();}
  const loader=new GLTFLoader();
  loader.load('/no-mercy-clan/assets/no-mercy-ghost.glb',g=>{
    const model=g.scene;root.add(model);
-   // Fit the complete operator, place the boots on the visual floor, and keep
-   // the GLB's forward (+Z) side facing the visitor/camera.
+   // Preserve the model's embedded colour maps, but remove the overly metallic
+   // response that can wash tactical fabrics and the skull mask into grey.
+   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if('metalness' in m)m.metalness=Math.min(m.metalness,0.18);if('roughness' in m)m.roughness=Math.max(m.roughness,0.78);m.needsUpdate=true;});}});
+   // Fit the complete operator, place the boots on the visual floor, and face
+   // the visitor. The first idle clip starts as soon as the GLB finishes loading.
    const box=new THREE.Box3().setFromObject(model);
    const size=box.getSize(new THREE.Vector3());
    const center=box.getCenter(new THREE.Vector3());
@@ -370,9 +374,13 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    mixer=new THREE.AnimationMixer(model);
    for(const clip of g.animations){actions[clip.name]=mixer.clipAction(clip);}
    play('Idle');
+   // Start in the correct state immediately; don't wait for a tap or a class change.
+   syncAnimation();
+   message('GHOST // NO MERCY PATROL ACTIVE',3600);
  },undefined,e=>{console.error('Ghost GLB could not load',e);const b=document.getElementById('nmPatrolMessage');if(b)b.textContent='GHOST MODEL COULD NOT LOAD // CHECK assets/no-mercy-ghost.glb';});
  const patrol=document.getElementById('nmPatrol');
- const observer=new MutationObserver(()=>{if(!mixer)return;const c=patrol.classList; if(c.contains('jumping')||c.contains('vault')||c.contains('wallrun'))play('Jump takeoff');else if(c.contains('aiming'))play('Two-handed shooting');else if(c.contains('walking'))play('Walk');else if(c.contains('crouching'))play('Crouch walk');else play('Idle');});observer.observe(patrol,{attributes:true,attributeFilter:['class']});
+ function syncAnimation(){if(!mixer)return;const c=patrol.classList;if(c.contains('jumping')||c.contains('vault')||c.contains('wallrun'))play('Jump takeoff');else if(c.contains('aiming'))play('Two-handed shooting');else if(c.contains('walking'))play('Walk');else if(c.contains('crouching'))play('Crouch walk');else play('Idle');}
+ const observer=new MutationObserver(syncAnimation);observer.observe(patrol,{attributes:true,attributeFilter:['class']});
  function resize(){const w=canvas.clientWidth||138,h=canvas.clientHeight||190;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);window.addEventListener('resize',resize);
  function frame(t){requestAnimationFrame(frame);const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(mixer)mixer.update(dt);renderer.render(scene,camera);}requestAnimationFrame(frame);
