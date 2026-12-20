@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isLeader() {
+      return signedIn() && request.auth.uid in [
+        'RHAxE9dkqHXSfW8ACXLkb2nwrCv2',
+        'gA3oBA69YaMIHqvnfpNaK3whlaj2',
+        'fxIVFbAhgdWP17Me7DYRRfH4poD3',
+        'smq6g4kWo4hSJ2S6tUohnAiMQJk2',
+        '4brOJuHwafhVPYC8uveE1niwnmh2',
+        'ZbcFhDb1lMbWCeD4HfJcvJ0Vz7m2'
+      ];
+    }
+
+    function isFullEditor() {
+      return signedIn() && request.auth.uid in [
+        'gA3oBA69YaMIHqvnfpNaK3whlaj2',
+        'fxIVFbAhgdWP17Me7DYRRfH4poD3',
+        'smq6g4kWo4hSJ2S6tUohnAiMQJk2',
+        '4brOJuHwafhVPYC8uveE1niwnmh2',
+        'ZbcFhDb1lMbWCeD4HfJcvJ0Vz7m2'
+      ];
+    }
+
+    function isTopAdmin() {
+      return signedIn() && request.auth.uid in [
+        'gA3oBA69YaMIHqvnfpNaK3whlaj2',
+        'fxIVFbAhgdWP17Me7DYRRfH4poD3',
+        'smq6g4kWo4hSJ2S6tUohnAiMQJk2'
+      ];
+    }
+
+    function mayEditSiteData(documentId) {
+      return documentId == 'scrims'
+        ? isLeader()
+        : documentId == 'leadership'
+          ? isTopAdmin()
+          : isFullEditor();
+    }
+
+    match /siteData/{documentId} {
+      allow read: if true;
+      allow create, update: if mayEditSiteData(documentId);
+      allow delete: if false;
+    }
+
+    match /leaderProfiles/{uid} {
+      allow read: if true;
+      allow create, update: if isFullEditor()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'image', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.image is string
+        && request.resource.data.image.size() <= 2000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /recruitApplications/{applicationId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'ign', 'submittedAt', 'status'
+        ])
+        && request.resource.data.ign is string
+        && request.resource.data.ign.size() > 0
+        && request.resource.data.ign.size() <= 40
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.status == 'new';
+      allow get, list: if isLeader();
+      allow update, delete: if false;
+    }
+
+    match /publicStats/{documentId} {
+      allow read: if documentId == 'overview';
+      allow write: if false;
+    }
+
+    match /siteEditDrafts/{draftId} {
+      allow read, write: if false;
+    }
+
+    match /publicLikes/{likeId} {
+      allow read, write: if false;
+    }
+
+    match /publicRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    match /visitorDays/{day}/visitors/{visitorId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
