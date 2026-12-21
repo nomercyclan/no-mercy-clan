@@ -79,6 +79,15 @@ body[data-theme="nmlegacy"]{--line:#63304f}body[data-theme="nmlegacy"] .hero{bac
 @keyframes leaderFoldIn{from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:480px){.leader-fold>summary{padding:14px 12px}.leader-fold-title{font-size:16px}}
 
+/* NO MERCY drone target practice */
+#nmPracticeTarget{position:fixed;z-index:9997;width:48px;height:48px;display:none;place-items:center;border:2px solid #ff4057;border-radius:50%;color:#ff6375;background:#160912b8;box-shadow:0 0 18px #ff263e99;pointer-events:none;transform:translate(-50%,-50%)}
+#nmPracticeTarget:before,#nmPracticeTarget:after{content:"";position:absolute;background:#ff5367}
+#nmPracticeTarget:before{width:64px;height:2px}#nmPracticeTarget:after{height:64px;width:2px}
+#nmPracticeTarget .ring{width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#e42d4355}
+#nmPracticeTarget.hit{animation:nmTargetHit .32s ease-out forwards}
+@keyframes nmTargetHit{to{opacity:0;transform:translate(-50%,-50%) scale(2.2);filter:brightness(3)}}
+#nmLaserShot{position:fixed;z-index:10000;height:3px;background:linear-gradient(90deg,#ffb7c0,#ff263e,#fff);box-shadow:0 0 10px 3px #ff263e;transform-origin:0 50%;display:none;pointer-events:none}
+#nmDroneControls{flex-wrap:wrap;max-width:calc(100vw - 16px)}
 </style><style>
 /* NO MERCY patrol operator */
 #nmPatrol{position:fixed;left:0;bottom:10px;width:94px;height:132px;z-index:16;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px #000b)}
@@ -641,26 +650,37 @@ if(auth){auth.onAuthStateChanged(async user=>{
   <circle class="redlight" cx="61" cy="63" r="5" fill="#ff263e"/><circle class="redlight" cx="159" cy="63" r="5" fill="#ff263e"/><circle cx="110" cy="92" r="4" fill="#d6283d"/>
  </svg>
 </div>
-<div id="nmDroneControls"><button type="button" id="nmDroneSound" aria-pressed="false">SOUND: OFF</button></div>
+<div id="nmPracticeTarget" aria-hidden="true"><span class="ring"></span></div>
+<div id="nmLaserShot" aria-hidden="true"></div>
+<div id="nmDroneControls">
+ <button type="button" id="nmPracticeToggle" aria-pressed="true">TARGET PRACTICE: ON</button>
+ <button type="button" id="nmShotSound" aria-pressed="true">SHOT SOUND: ON</button>
+</div>
 <script id="nm-drone-script">
 (()=>{
- const dock=document.getElementById('nmDroneDock'),craft=document.getElementById('nmDroneCraft'),bubble=document.getElementById('nmDroneBubble'),soundBtn=document.getElementById('nmDroneSound'),signal=document.getElementById('nmBatSignal');
- if(!dock||!craft||!bubble||!soundBtn)return;
+ const dock=document.getElementById('nmDroneDock'),craft=document.getElementById('nmDroneCraft'),bubble=document.getElementById('nmDroneBubble'),signal=document.getElementById('nmBatSignal');
+ const target=document.getElementById('nmPracticeTarget'),laser=document.getElementById('nmLaserShot');
+ const practiceBtn=document.getElementById('nmPracticeToggle'),shotSoundBtn=document.getElementById('nmShotSound');
+ if(!dock||!craft||!bubble||!target||!laser||!practiceBtn||!shotSoundBtn)return;
  const defaults=['Wanna join our clan? Apply and become part of NO MERCY.','Go to the Visitors page and give us a like! Show the squad some love.','We just LOVE Call of Duty: Mobile. See you on the battlefield!','NO MERCY. NO. 1 CLAN. Check out the squad!','Need a look around? Visit the NM Visitor Hub and say hello.'];
- let audio=null,osc=null,gain=null,filter=null,soundOn=false,hideTimer=0,signalTimer=0,moveTimer=0,messageIndex=0;
+ let hideTimer=0,signalTimer=0,moveTimer=0,messageIndex=0,practiceTimer=0,targetTimer=0,practiceOn=true,shotSoundOn=true,audio=null;
  function getMessages(){try{const v=JSON.parse(localStorage.getItem('nm2_droneMessages')||'null');return Array.isArray(v)&&v.length?v:defaults}catch(e){return defaults}}
  function say(text,go){bubble.textContent=text;bubble.dataset.go=go||'';bubble.classList.add('show');clearTimeout(hideTimer);hideTimer=setTimeout(()=>bubble.classList.remove('show'),6500)}
  function showSignal(){if(!signal)return;signal.classList.add('show');clearTimeout(signalTimer);signalTimer=setTimeout(()=>signal.classList.remove('show'),5200)}
- function move(){const pad=12, w=dock.offsetWidth||140,h=dock.offsetHeight||110,maxX=Math.max(pad,window.innerWidth-w-pad),maxY=Math.max(125,window.innerHeight-h-90);const points=[{x:pad,y:Math.round(maxY*.24)},{x:maxX,y:Math.round(maxY*.2)},{x:maxX,y:Math.round(maxY*.68)},{x:Math.round(maxX*.48),y:Math.round(maxY*.72)},{x:pad,y:Math.round(maxY*.58)}];const point=points[Math.floor(Math.random()*points.length)];dock.style.left=point.x+'px';dock.style.right='auto';dock.style.top=point.y+'px';craft.style.transform='';}
- function nextMessage(){const msgs=getMessages(),m=msgs[messageIndex%msgs.length];messageIndex++;say(m, /visitor|like|hello/i.test(m)?'visitors':/join|squad|clan/i.test(m)?'members':'tournaments')}
- function startAudio(){if(soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();osc=audio.createOscillator();filter=audio.createBiquadFilter();gain=audio.createGain();osc.type='sawtooth';osc.frequency.value=92;filter.type='lowpass';filter.frequency.value=210;gain.gain.value=.0001;osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);osc.start();audio.resume();gain.gain.setTargetAtTime(.018,audio.currentTime,.7);soundOn=true;soundBtn.textContent='SOUND: ON';soundBtn.setAttribute('aria-pressed','true')}
- function stopAudio(){if(!audio)return;gain.gain.setTargetAtTime(.0001,audio.currentTime,.18);soundOn=false;soundBtn.textContent='SOUND: OFF';soundBtn.setAttribute('aria-pressed','false');setTimeout(()=>{try{osc.stop();audio.close()}catch(e){}audio=null},900)}
- soundBtn.addEventListener('click',()=>soundOn?stopAudio():startAudio());
+ function move(){const pad=12,w=dock.offsetWidth||140,h=dock.offsetHeight||110,maxX=Math.max(pad,window.innerWidth-w-pad),maxY=Math.max(125,window.innerHeight-h-90);const points=[{x:pad,y:Math.round(maxY*.24)},{x:maxX,y:Math.round(maxY*.2)},{x:maxX,y:Math.round(maxY*.68)},{x:Math.round(maxX*.48),y:Math.round(maxY*.72)},{x:pad,y:Math.round(maxY*.58)}];const point=points[Math.floor(Math.random()*points.length)];dock.style.left=point.x+'px';dock.style.right='auto';dock.style.top=point.y+'px';craft.style.transform='';}
+ function nextMessage(){const msgs=getMessages(),m=msgs[messageIndex%msgs.length];messageIndex++;say(m,/visitor|like|hello/i.test(m)?'visitors':/join|squad|clan/i.test(m)?'members':'tournaments')}
+ function playShot(){if(!shotSoundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audio=audio||new AC();if(audio.state==='suspended')audio.resume();const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();osc.type='square';osc.frequency.setValueAtTime(760,now);osc.frequency.exponentialRampToValueAtTime(130,now+.12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+.16);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.17)}catch(e){}}
+ function spawnTarget(){if(!practiceOn)return;const margin=48,x=margin+Math.random()*Math.max(1,window.innerWidth-margin*2),y=margin+Math.random()*Math.max(1,window.innerHeight-margin*2-80);target.style.left=x+'px';target.style.top=y+'px';target.classList.remove('hit');target.style.display='grid';}
+ function shoot(){if(!practiceOn||target.style.display==='none')return;const a=dock.getBoundingClientRect(),b=target.getBoundingClientRect(),x1=a.left+a.width*.52,y1=a.top+a.height*.52,x2=b.left+b.width/2,y2=b.top+b.height/2,dx=x2-x1,dy=y2-y1;laser.style.left=x1+'px';laser.style.top=y1+'px';laser.style.width=Math.hypot(dx,dy)+'px';laser.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';laser.style.display='block';playShot();setTimeout(()=>{laser.style.display='none';target.classList.add('hit');setTimeout(()=>{target.style.display='none';if(practiceOn)setTimeout(spawnTarget,650)},300)},150)}
+ function startPractice(){clearInterval(practiceTimer);clearInterval(targetTimer);spawnTarget();targetTimer=setInterval(spawnTarget,4200);practiceTimer=setInterval(shoot,1850)}
+ practiceBtn.addEventListener('click',()=>{practiceOn=!practiceOn;practiceBtn.textContent='TARGET PRACTICE: '+(practiceOn?'ON':'OFF');practiceBtn.setAttribute('aria-pressed',String(practiceOn));if(practiceOn)startPractice();else{clearInterval(practiceTimer);clearInterval(targetTimer);target.style.display='none';laser.style.display='none'}});
+ shotSoundBtn.addEventListener('click',()=>{shotSoundOn=!shotSoundOn;shotSoundBtn.textContent='SHOT SOUND: '+(shotSoundOn?'ON':'OFF');shotSoundBtn.setAttribute('aria-pressed',String(shotSoundOn));if(shotSoundOn)playShot()});
  craft.addEventListener('click',()=>{nextMessage();showSignal()});craft.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextMessage();showSignal()}});
  bubble.addEventListener('click',()=>{const page=bubble.dataset.go;if(page&&typeof window.showPage==='function')window.showPage(page)});
  setTimeout(()=>{say('WELCOME TO NO MERCY! Glad you made it, soldier. NO MERCY. NO. 1 CLAN.','visitors');showSignal()},1300);
- moveTimer=setInterval(()=>{move();if(Math.random()<.48)nextMessage()},7200);
- window.addEventListener('resize',move);document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopAudio()});window.addEventListener('beforeunload',()=>{if(soundOn)stopAudio();clearInterval(moveTimer)});
+ moveTimer=setInterval(()=>{move();if(Math.random()<.48)nextMessage()},7200);startPractice();
+ window.addEventListener('resize',()=>{if(practiceOn)spawnTarget();move()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio){audio.suspend().catch(()=>{})}else if(!document.hidden&&audio&&shotSoundOn){audio.resume().catch(()=>{})}});
+ window.addEventListener('beforeunload',()=>{clearInterval(moveTimer);clearInterval(practiceTimer);clearInterval(targetTimer);if(audio)audio.close().catch(()=>{})});
 })();
 </script>
 
