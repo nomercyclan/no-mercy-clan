@@ -98,6 +98,36 @@ body[data-theme="nmlegacy"]{--line:#63304f}body[data-theme="nmlegacy"] .hero{bac
 @keyframes nmTargetHit{to{opacity:0;transform:translate(-50%,-50%) scale(2.2);filter:brightness(3)}}
 #nmLaserShot{position:fixed;z-index:10000;height:3px;background:linear-gradient(90deg,#ffb7c0,#ff263e,#fff);box-shadow:0 0 10px 3px #ff263e;transform-origin:0 50%;display:none;pointer-events:none}
 #nmDroneControls{flex-wrap:wrap;max-width:calc(100vw - 16px)}
+
+/* NO MERCY x Carry1st affiliate promotion — additive styling only. */
+.cp-promo{
+  position:relative;isolation:isolate;overflow:hidden;margin:24px 0 8px;
+  padding:clamp(20px,4vw,34px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;
+  background:linear-gradient(115deg,#111a25f2 0%,#17121af0 58%,#24121bf2 100%);
+  border:1px solid #d94a607a;box-shadow:0 18px 42px #0007,inset 0 0 32px #e42d4310;
+}
+.cp-promo:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 90% 15%,#e42d4330,transparent 42%),
+             linear-gradient(110deg,transparent 55%,#9edff20b 100%)}
+.cp-promo-copy{min-width:0}
+.cp-promo-kicker{color:var(--ice);font:800 11px 'Barlow Condensed';letter-spacing:2.6px;text-transform:uppercase}
+.cp-promo h2{font:900 clamp(27px,5vw,42px)/.98 'Barlow Condensed';letter-spacing:1px;margin:9px 0 10px;text-transform:uppercase}
+.cp-promo h2 span{color:var(--red2)}
+.cp-promo p{max-width:700px;color:#c3ccd6;font-size:13px;line-height:1.7;margin:7px 0}
+.cp-promo-brand{font:900 clamp(19px,3vw,27px) 'Barlow Condensed';letter-spacing:2px;color:#fff;text-align:right;white-space:nowrap}
+.cp-promo-brand small{display:block;color:var(--ice);font:700 9px Inter,Arial,sans-serif;letter-spacing:2px;margin-top:4px}
+.cp-promo-action{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.cp-promo .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:46px}
+.cp-disclosure{font-size:10px!important;color:#aab5c1!important;max-width:760px;margin-top:14px!important}
+@media(max-width:650px){
+  .cp-promo{grid-template-columns:1fr;gap:12px}
+  .cp-promo-brand{text-align:left}
+  .cp-promo-action{align-items:stretch}
+  .cp-promo-action .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cp-promo,.cp-promo *{scroll-behavior:auto!important}}
+
 </style><style>
 /* NO MERCY patrol operator */
 #nmPatrol{position:fixed;left:0;bottom:10px;width:94px;height:132px;z-index:16;pointer-events:none;will-change:transform;filter:drop-shadow(0 8px 12px #000b)}
@@ -288,7 +318,19 @@ body[data-theme] .section-head{border-color:var(--line)}
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="weaponbracket">Weapon Bracket</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
-<section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div></div><div class="section-head"><h2>Clan operations</h2><p>One clan. One standard.</p></div><div class="grid"><div class="tile"><div class="num">01 //</div><h3>THE SQUAD</h3><p>Meet the players who represent NO MERCY.</p></div><div class="tile"><div class="num">02 //</div><h3>COMPETITION</h3><p>Championships, fixtures, scores and standings.</p></div><div class="tile"><div class="num">03 //</div><h3>WAR ROOM</h3><p>Scrims, matchups and clan results.</p></div><div class="tile"><div class="num">04 //</div><h3>MEDIA UNIT</h3><p>Photos, clips, posters and clan highlights.</p></div></div><div class="section-head"><h2>Latest announcements</h2><button class="btn ghost" onclick="showPage('announcements')">All notices</button></div><div id="homeNews" class="grid"></div><div class="section-head"><h2>NM Moments</h2><p>Latest clan photos & combat clips</p><button class="btn ghost" onclick="showPage('media')">Open media gallery</button></div><div id="homeMoments" class="media-grid"></div><div class="panel" style="margin-top:18px"><h2>Official clan TikTok</h2><p class="muted">Follow the NO MERCY action.</p><a class="btn" href="https://www.tiktok.com/@.oercyclan" target="_blank" rel="noopener">@.oercyclan ↗</a></div></section>
+<section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div></div><div class="section-head"><h2>Clan operations</h2><p>One clan. One standard.</p></div><div class="grid"><div class="tile"><div class="num">01 //</div><h3>THE SQUAD</h3><p>Meet the players who represent NO MERCY.</p></div><div class="tile"><div class="num">02 //</div><h3>COMPETITION</h3><p>Championships, fixtures, scores and standings.</p></div><div class="tile"><div class="num">03 //</div><h3>WAR ROOM</h3><p>Scrims, matchups and clan results.</p></div><div class="tile"><div class="num">04 //</div><h3>MEDIA UNIT</h3><p>Photos, clips, posters and clan highlights.</p></div></div><div class="section-head"><h2>Latest announcements</h2><button class="btn ghost" onclick="showPage('announcements')">All notices</button></div><div id="homeNews" class="grid"></div><div class="section-head"><h2>NM Moments</h2><p>Latest clan photos & combat clips</p><button class="btn ghost" onclick="showPage('media')">Open media gallery</button></div><div id="homeMoments" class="media-grid"></div><div class="panel" style="margin-top:18px"><h2>Official clan TikTok</h2><p class="muted">Follow the NO MERCY action.</p><a class="btn" href="https://www.tiktok.com/@.oercyclan" target="_blank" rel="noopener">@.oercyclan ↗</a></div>
+<div class="cp-promo" aria-labelledby="carry1stPromoTitle">
+  <div class="cp-promo-copy">
+    <div class="cp-promo-kicker">// NO MERCY community offer</div>
+    <h2 id="carry1stPromoTitle">NO MERCY CLAN <span>×</span> CARRY1ST</h2>
+    <p>Need CODM CP? Explore Call of Duty: Mobile CP top-ups through our Carry1st affiliate link.</p>
+    <div class="cp-promo-action">
+      <a class="btn" href="https://tolt.link/nomercyclan" target="_blank" rel="noopener noreferrer sponsored">BUY CP NOW ↗</a>
+    </div>
+    <p class="cp-disclosure">Affiliate disclosure: NO MERCY CLAN may earn a commission if you make a purchase through this link. This is an affiliate promotion only; Carry1st is not represented as an official sponsor of NO MERCY CLAN.</p>
+  </div>
+  <div class="cp-promo-brand" aria-label="Carry1st">CARRY1ST<small>CODM CP TOP-UPS</small></div>
+</div></section>
 <section id="visitors" class="page"><div class="section-head"><h2>Visitor Hub</h2><p>Show NO MERCY some love and leave a message for the clan.</p></div><div class="panel" id="communityPanel" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="eyebrow">// Support the squad</div><h2>SHOW NO MERCY SOME LOVE</h2></div><button id="pageLikeButton" class="like-btn" type="button" onclick="togglePageLike()" aria-pressed="false"><span aria-hidden="true">♥</span><span id="pageLikeLabel">LIKE</span><b id="pageLikeCount">0</b></button></div><div class="divider"></div><h2>VISITOR COMMENTS</h2><p class="muted">Leave a message for the clan. Comments are reviewed by NO MERCY leaders before they appear publicly.</p><form id="visitorCommentForm" onsubmit="submitVisitorComment(event)"><label for="visitorCommentName">YOUR NAME</label><input id="visitorCommentName" maxlength="40" required placeholder="Enter your name" autocomplete="name"><label for="visitorCommentText">YOUR COMMENT</label><textarea id="visitorCommentText" maxlength="500" rows="3" required placeholder="Write a message for NO MERCY..."></textarea><button class="btn" type="submit" style="margin-top:12px">SUBMIT FOR APPROVAL</button><p id="visitorCommentMessage" class="small" aria-live="polite"></p></form><div class="section-head"><h2>APPROVED COMMENTS</h2></div><div id="approvedVisitorComments"><p class="muted">Loading comments…</p></div></div></section>
 
 <section id="guides" class="page">
