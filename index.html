@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="NO MERCY Call of Duty: Mobile clan command centre — members, championships, scrims, media and recruitment."><meta name="color-scheme" content="dark"><meta name="app-check-recaptcha-v3-site-key" content=""><title>NO MERCY // CODM COMMAND CENTRE</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><meta name="description" content="NO MERCY Call of Duty: Mobile clan command centre with free CODM guides, player tips, championships, scrims, media and recruitment."><meta name="color-scheme" content="dark"><meta name="app-check-recaptcha-v3-site-key" content=""><title>NO MERCY // CODM COMMAND CENTRE</title>
 <!-- Google tag (gtag.js) - NO MERCY Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FER1BVKS76"></script>
 <script>
@@ -285,10 +285,137 @@ body[data-theme] .section-head{border-color:var(--line)}
 </style>
 
 </head><body>
-<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
+<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="weaponbracket">Weapon Bracket</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
 <section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div></div><div class="section-head"><h2>Clan operations</h2><p>One clan. One standard.</p></div><div class="grid"><div class="tile"><div class="num">01 //</div><h3>THE SQUAD</h3><p>Meet the players who represent NO MERCY.</p></div><div class="tile"><div class="num">02 //</div><h3>COMPETITION</h3><p>Championships, fixtures, scores and standings.</p></div><div class="tile"><div class="num">03 //</div><h3>WAR ROOM</h3><p>Scrims, matchups and clan results.</p></div><div class="tile"><div class="num">04 //</div><h3>MEDIA UNIT</h3><p>Photos, clips, posters and clan highlights.</p></div></div><div class="section-head"><h2>Latest announcements</h2><button class="btn ghost" onclick="showPage('announcements')">All notices</button></div><div id="homeNews" class="grid"></div><div class="section-head"><h2>NM Moments</h2><p>Latest clan photos & combat clips</p><button class="btn ghost" onclick="showPage('media')">Open media gallery</button></div><div id="homeMoments" class="media-grid"></div><div class="panel" style="margin-top:18px"><h2>Official clan TikTok</h2><p class="muted">Follow the NO MERCY action.</p><a class="btn" href="https://www.tiktok.com/@.oercyclan" target="_blank" rel="noopener">@.oercyclan ↗</a></div></section>
 <section id="visitors" class="page"><div class="section-head"><h2>Visitor Hub</h2><p>Show NO MERCY some love and leave a message for the clan.</p></div><div class="panel" id="communityPanel" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="eyebrow">// Support the squad</div><h2>SHOW NO MERCY SOME LOVE</h2></div><button id="pageLikeButton" class="like-btn" type="button" onclick="togglePageLike()" aria-pressed="false"><span aria-hidden="true">♥</span><span id="pageLikeLabel">LIKE</span><b id="pageLikeCount">0</b></button></div><div class="divider"></div><h2>VISITOR COMMENTS</h2><p class="muted">Leave a message for the clan. Comments are reviewed by NO MERCY leaders before they appear publicly.</p><form id="visitorCommentForm" onsubmit="submitVisitorComment(event)"><label for="visitorCommentName">YOUR NAME</label><input id="visitorCommentName" maxlength="40" required placeholder="Enter your name" autocomplete="name"><label for="visitorCommentText">YOUR COMMENT</label><textarea id="visitorCommentText" maxlength="500" rows="3" required placeholder="Write a message for NO MERCY..."></textarea><button class="btn" type="submit" style="margin-top:12px">SUBMIT FOR APPROVAL</button><p id="visitorCommentMessage" class="small" aria-live="polite"></p></form><div class="section-head"><h2>APPROVED COMMENTS</h2></div><div id="approvedVisitorComments"><p class="muted">Loading comments…</p></div></div></section>
+
+<section id="guides" class="page">
+  <div class="hero" style="min-height:230px">
+    <div class="hero-copy">
+      <div class="eyebrow">// NO MERCY field manual • open to every player</div>
+      <h1>CODM <span>GUIDES.</span></h1>
+      <p>Practical Call of Duty: Mobile fundamentals for players who want to improve. Learn the basics, practise with purpose and bring better teamwork to every match.</p>
+      <div class="actions" style="margin-top:18px">
+        <button class="btn" onclick="document.getElementById('guideAim').scrollIntoView({behavior:'smooth'})">Start learning</button>
+        <button class="btn secondary" onclick="showPage('recruitment')">Join NO MERCY</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>FIELD MANUAL</h2><p>Beginner-friendly advice • updated as the game changes</p></div>
+  <div class="grid">
+    <article class="tile" id="guideAim">
+      <div class="num">01 // AIM</div><h3>BUILD CONSISTENT AIM</h3>
+      <p>Good aim starts with control and repeatable practice, not copying somebody else's settings.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <p><b>Start with a comfortable setup.</b> Adjust sensitivity in small steps and test it in Practice mode before changing it again.</p>
+          <ul><li>Keep your crosshair around the height where an opponent is likely to appear.</li><li>Practise tracking a moving target smoothly instead of making large, rushed swipes.</li><li>Try a short warm-up before ranked or clan matches.</li><li>Change one setting at a time so you can tell whether it helped.</li></ul>
+          <p class="small">There is no single best sensitivity for every device or player. Choose settings that feel controllable on your own screen.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="tile">
+      <div class="num">02 // MOVEMENT</div><h3>MOVE WITH PURPOSE</h3>
+      <p>Movement should help you reach cover, avoid predictable angles and support your team.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <ul><li>Move between cover instead of crossing open areas without a plan.</li><li>Avoid repeating the same peek from the same position.</li><li>Use the map and minimap to think about where opponents may be.</li><li>After winning an engagement, consider repositioning rather than staying exposed.</li><li>Practise movement techniques separately until they feel natural.</li></ul>
+          <p class="small">Prioritise staying alive and helping the objective over movement tricks that do not fit the situation.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="tile">
+      <div class="num">03 // LOADOUTS</div><h3>BUILD A LOADOUT THAT FITS</h3>
+      <p>Choose equipment for the map, mode and role you are playing.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <ul><li>Decide whether you need a close-range, flexible or longer-range approach.</li><li>Choose attachments that support the way you actually take fights.</li><li>Consider recoil control, mobility, aiming speed and accuracy as trade-offs.</li><li>Test your build in a few matches and note where it struggles.</li><li>Keep a reliable backup loadout instead of changing everything after one bad game.</li></ul>
+          <p class="small">Weapon balance and attachment performance can change with game updates. Check your in-game stats and retest after major updates.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="tile">
+      <div class="num">04 // TEAMWORK</div><h3>WIN MORE AS A SQUAD</h3>
+      <p>Clear calls and shared objectives make a team more dependable.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <ul><li>Use short, useful callouts: location, number of opponents and direction.</li><li>Tell teammates when you are reloading, rotating or need support.</li><li>In objective modes, agree who is playing the objective and who is covering.</li><li>Avoid blaming teammates; discuss one practical adjustment after the round.</li><li>Review what worked as well as what went wrong.</li></ul>
+        </div>
+      </details>
+    </article>
+
+    <article class="tile">
+      <div class="num">05 // PRACTICE</div><h3>USE A 15-MINUTE ROUTINE</h3>
+      <p>A short, focused routine can be more useful than playing match after match without a goal.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <ol><li><b>5 minutes:</b> warm up your aim and tracking in Practice mode.</li><li><b>5 minutes:</b> practise movement and taking cover on a familiar map.</li><li><b>5 minutes:</b> focus on one match skill, such as callouts, positioning or objective play.</li></ol>
+          <p>Afterwards, choose one thing to improve next time. Keep the goal small and measurable.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="tile">
+      <div class="num">06 // FAIR PLAY</div><h3>PLAY SMART & FAIR</h3>
+      <p>Protect your account and help keep matches enjoyable for everyone.</p>
+      <details style="margin-top:12px"><summary class="btn ghost">Read the guide</summary>
+        <div class="notice" style="margin-top:12px">
+          <ul><li>Never share your account password or verification codes.</li><li>Avoid cheats, unauthorised tools and suspicious downloads.</li><li>Be respectful in voice and text chat.</li><li>Use the game's reporting tools for behaviour that breaks its rules.</li><li>Take breaks and keep play balanced with everyday responsibilities.</li></ul>
+        </div>
+      </details>
+    </article>
+  </div>
+
+
+  <div class="panel" style="margin-top:22px" id="communityGuidesPanel">
+    <div class="eyebrow">// Community intel • leader moderated</div>
+    <h2>SHARE YOUR TIPS & LOADOUTS</h2>
+    <p class="muted">Got a useful CODM tip or a loadout that works for you? Share it with the community. Every submission is checked by NO MERCY leaders before it appears publicly.</p>
+    <form id="communityGuideForm" onsubmit="submitCommunityGuide(event)">
+      <label for="communityGuideName">YOUR NAME / IN-GAME NAME</label>
+      <input id="communityGuideName" maxlength="40" required placeholder="Your name or IGN">
+      <label for="communityGuideType">SUBMISSION TYPE</label>
+      <select id="communityGuideType" required>
+        <option value="Tip">Gameplay tip</option>
+        <option value="Loadout">Weapon loadout</option>
+      </select>
+      <label for="communityGuideTitle">TITLE</label>
+      <input id="communityGuideTitle" maxlength="80" required placeholder="e.g. My ranked support loadout">
+      <label for="communityGuideContent">YOUR TIP OR LOADOUT DETAILS</label>
+      <textarea id="communityGuideContent" maxlength="1500" rows="5" required placeholder="For a loadout, include the weapon, attachments and the playstyle it suits. For a tip, explain how it helps."></textarea>
+      <button class="btn" type="submit" style="margin-top:12px">SUBMIT FOR LEADER APPROVAL</button>
+      <p id="communityGuideMessage" class="small" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="section-head"><h2>COMMUNITY TIPS & LOADOUTS</h2><p>Only leader-approved submissions are shown here.</p></div>
+  <div id="approvedCommunityGuides" class="grid"><p class="muted">Loading approved community submissions…</p></div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="eyebrow">// Keep learning</div>
+    <h2>MORE GUIDES ARE COMING.</h2>
+    <p class="muted">We will expand this field manual with map strategy, mode-specific tactics, weapon breakdowns and clan training advice. These guides are for the whole CODM community—not only NO MERCY members.</p>
+    <div class="actions">
+      <button class="btn" onclick="showPage('visitors')">Leave the clan a message</button>
+      <button class="btn secondary" onclick="showPage('tiktok')">Watch NO MERCY clips</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="weaponbracket" class="page">
+ <div class="hero"><div class="hero-copy"><div class="eyebrow">// NO MERCY COMMUNITY EVENT</div><h1>WEAPON <span>BRACKET</span></h1><p>Four head-to-head matchups. Choose your favourite CODM weapon and help decide which guns advance. Leaders confirm each winner.</p><div class="actions"><span class="tag">CALL OF DUTY: MOBILE</span><span class="tag">COMMUNITY VOTE</span></div></div></div>
+ <div class="section-head"><h2>Round 1 // Choose your weapon</h2><p>One vote per matchup on this device.</p></div>
+ <div id="weaponBracketMatches" class="grid"><p class="muted">Loading weapon matchups…</p></div>
+ <div class="section-head"><h2>Next round // Leader decisions</h2><p>Winners are confirmed by NO MERCY leadership.</p></div>
+ <div id="weaponBracketWinners" class="grid"><p class="muted">The leaders will publish the advancing weapons here.</p></div>
+ <p class="small">Votes are community opinion, not an official weapon ranking. Weapon balance and availability can change between CODM seasons.</p>
+</section>
+
 <section id="members" class="page"><div class="section-head"><h2>Clan members</h2><p>Every name represents the squad.</p></div><div id="memberList" class="member-grid"></div></section>
 <section id="tournaments" class="page"><div class="hero" style="min-height:220px"><div class="hero-copy"><div class="eyebrow">// NO MERCY competitive division</div><h1>CHAMPIONSHIP <span>HQ.</span></h1><p>Choose a competition. Leaders build the roster and fixtures from scratch. Visitors can follow the action.</p></div></div><div class="panel" style="margin-top:16px"><label for="tournamentSelect">SELECT CHAMPIONSHIP</label><select id="tournamentSelect" onchange="renderTournament()"><option value="sniper">NM Sniper Championship</option><option value="smg">NM SMG & Assault Rifle Championship</option></select><div class="statgrid"><div class="stat"><b id="statPlayers">0</b><span>PLAYERS</span></div><div class="stat"><b id="statMatches">0 / 0</b><span>MATCHES COMPLETE</span></div><div class="stat"><b id="statLeader">—</b><span>TOP PLAYER</span></div></div><div class="notice">Round-robin format: every registered player faces every other registered player. No time limit. Players should submit a screenshot of each final match score to the leaders. Final standings are confirmed when every fixture is complete.</div><h2>POINT SYSTEM</h2><div class="grid" style="margin-top:12px"><div class="tile"><div class="num">1</div><h3>WIN</h3><p>Winner receives 1 point.</p></div><div class="tile"><div class="num">0.5</div><h3>LOSE BY 1–3 KILLS</h3><p>Player receives half a point.</p></div><div class="tile"><div class="num">0</div><h3>LOSE BY 4+ KILLS</h3><p>No points for that match.</p></div></div><p class="small">Tie-break: head-to-head result. Draws are not possible; enter a winning score.</p></div><div class="tabs"><button class="active" data-tourney-tab="fixtures" onclick="setTourneyTab('fixtures')">FIXTURES</button><button data-tourney-tab="results" onclick="setTourneyTab('results')">RESULTS</button><button data-tourney-tab="standings" onclick="setTourneyTab('standings')">STANDINGS</button></div><div id="tournamentView"></div><div class="panel" style="margin-top:16px"><h2>Championship status</h2><p id="tournamentStatus" class="muted">No tournament has been created yet. Waiting for leaders to add players.</p></div></section>
 <section id="scrims" class="page"><div class="section-head"><h2>Scrims // War room</h2><p>Clan matchups • formats • final results</p></div><div id="scrimList" class="grid"></div></section>
@@ -330,6 +457,9 @@ body[data-theme] .section-head{border-color:var(--line)}
 <div class="section-head" data-admin-section="scrims"><h2>Scrim management</h2><p>Post upcoming matches and results.</p></div><div class="panel" data-admin-section="scrims"><div class="formgrid"><div><label>OPPOSING CLAN</label><input id="scrimClan" placeholder="Clan name"></div><div><label>MODE / FORMAT</label><input id="scrimMode" placeholder="SMG / Assault • Search & Destroy"></div><div><label>MATCH DATE</label><input id="scrimDate" type="date"></div><div><label>STATUS</label><select id="scrimStatus"><option>Upcoming</option><option>Completed</option></select></div><div><label>NO MERCY SCORE</label><input id="scrimOur" type="number" min="0" placeholder="—"></div><div><label>OPPONENT SCORE</label><input id="scrimTheir" type="number" min="0" placeholder="—"></div></div><button class="btn" style="margin-top:12px" onclick="addScrim()">PUBLISH SCRIM</button><div id="adminScrims" style="margin-top:14px"></div></div>
 <div class="section-head" data-admin-section="news"><h2>Announcements</h2><p>Share important clan updates.</p></div><div class="panel" data-admin-section="news"><label>ANNOUNCEMENT TITLE</label><input id="newsTitle" placeholder="Important clan update"><label>MESSAGE</label><textarea id="newsBody" rows="3" placeholder="Write the announcement..."></textarea><button class="btn" style="margin-top:12px" onclick="addAnnouncement()">PUBLISH ANNOUNCEMENT</button><div id="adminNews" style="margin-top:14px"></div></div>
 <div class="section-head" data-admin-section="media"><h2>Photo & video uploads</h2><p>Upload a clip or image to the clan gallery.</p></div><div class="panel" data-admin-section="media"><label>MEDIA TITLE</label><input id="mediaTitle" placeholder="Scrim highlights / team photo"><label>CHOOSE PHOTO OR VIDEO</label><input id="mediaFile" type="file" accept="image/*,video/*"><p class="small">Photos and videos upload to the same Cloudinary account used for leadership profile pictures. Gallery entries are saved in Firebase and shared with visitors. Supported formats: JPG, PNG, WEBP, MP4 and WEBM.</p><button class="btn secondary" style="margin-top:12px" onclick="uploadMedia()">UPLOAD TO GALLERY</button><div id="adminMedia" style="margin-top:14px"></div></div>
+
+<div class="section-head" data-admin-section="tournaments"><h2>Weapon bracket control</h2><p>Review votes and select who advances.</p></div><div class="panel" data-admin-section="tournaments"><div id="adminWeaponBracket"><p class="small">Leader login required.</p></div><button class="btn secondary" onclick="loadAdminWeaponBracket()">REFRESH WEAPON VOTES</button></div>
+<div class="section-head" data-admin-section="comments"><h2>Community tips & loadout approvals</h2><p>Review visitor submissions before they appear in CODM Guides.</p></div><div class="panel" data-admin-section="comments"><div id="adminCommunityGuides"><p class="muted">Pending tips and loadouts will appear here.</p></div></div>
 <div class="section-head" data-admin-section="comments"><h2>Visitor comment approvals</h2><p>Review messages before they appear publicly.</p></div><div class="panel" data-admin-section="comments"><div id="adminVisitorComments"><p class="muted">Pending comments will appear here.</p></div></div>
 <div class="section-head" data-admin-section="leadership"><h2>Leadership management</h2><p>Top leadership accounts only • manage displayed leadership roles.</p></div><div class="panel" data-admin-section="leadership"><div id="leadershipEditor"></div><div class="formgrid"><div><label>LEADER NAME</label><input id="leadershipName" placeholder="NM PLAYER"></div><div><label>LEADERSHIP ROLE</label><input id="leadershipTitle" placeholder="Co-Leader / Manager / Specialist"></div></div><button class="btn" style="margin-top:12px" onclick="addLeadershipRole()">ADD LEADERSHIP ROLE</button><p class="small">This edits the public leadership roster. Login privileges remain restricted to the six verified Firebase accounts and their assigned access.</p></div>
 <div class="section-head" data-admin-section="site"><h2>Website themes & homepage</h2><p>Change the look and intro.</p></div><div class="panel" data-admin-section="site"><div class="notice">HOMEPAGE WALLPAPER — upload a still image or animated GIF. Once published, every visitor sees the same background automatically.</div><label>CHOOSE HOMEPAGE WALLPAPER</label><input id="wallpaperFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><div id="wallpaperPreview" class="notice">Current wallpaper preview will appear here.</div><div class="row"><button class="btn" onclick="publishWallpaper()">UPLOAD & PUBLISH WALLPAPER</button><button class="btn secondary" onclick="resetWallpaper()">USE DEFAULT BACKGROUND</button></div><p class="small">Images are uploaded to the NO MERCY Cloudinary account and the shared setting is saved in Firebase. Only leaders with website appearance access can change it.</p><div class="divider"></div><p class="small">Choose a complete visual atmosphere. This changes the lighting, surfaces, borders and accent treatment across the site.</p><div class="theme-swatches"><button class="theme-chip" data-theme="blackops" onclick="setTheme('blackops')"><b>BLACK OPS</b><small>Gunmetal · crimson · tactical</small></button><button class="theme-chip" data-theme="arctic" onclick="setTheme('arctic')"><b>ARCTIC ASSAULT</b><small>Ice blue · steel · cold</small></button><button class="theme-chip" data-theme="hellfire" onclick="setTheme('hellfire')"><b>HELLFIRE</b><small>Burnt orange · ash · heat</small></button><button class="theme-chip" data-theme="nightraid" onclick="setTheme('nightraid')"><b>NIGHT RAID</b><small>Violet · midnight · stealth</small></button><button class="theme-chip" data-theme="nmlegacy" onclick="setTheme('nmlegacy')"><b>NM LEGACY</b><small>Neon pink · black · signature</small></button></div><div class="divider"></div><h3 style="font:800 20px 'Barlow Condensed';letter-spacing:1px">NM PATROL BOT // MESSAGE CONTROL</h3><p class="small">Write one visitor message per line. Leaders can change the bot’s speech without editing code.</p><label>BOT BUBBLE MESSAGES (ONE PER LINE)</label><textarea id="droneMessagesEdit" rows="5" placeholder="Wanna join our clan? Apply and become part of NO MERCY.&#10;Go to the Visitors page and give us a like! Show the squad some love."></textarea><button class="btn" style="margin-top:10px" onclick="saveDroneMessages()">SAVE BOT MESSAGES</button><p id="droneSaveStatus" class="small" aria-live="polite"></p><div class="divider"></div><p class="small">HOLIDAY OPERATIONS — seasonal colour schemes for special events.</p><div class="theme-swatches"><button class="theme-chip" data-theme="christmas" onclick="setTheme('christmas')"><b>CHRISTMAS OPS</b><small>Evergreen · ruby · snow</small></button><button class="theme-chip" data-theme="newyear" onclick="setTheme('newyear')"><b>NEW YEAR RAID</b><small>Midnight · gold · fireworks</small></button><button class="theme-chip" data-theme="halloween" onclick="setTheme('halloween')"><b>HAUNTED WARZONE</b><small>Ember · toxic green · shadow</small></button><button class="theme-chip" data-theme="valentine" onclick="setTheme('valentine')"><b>VALENTINE STRIKE</b><small>Crimson · rose · dark steel</small></button><button class="theme-chip" data-theme="easter" onclick="setTheme('easter')"><b>SPRING ASSAULT</b><small>Frost · lilac · fresh green</small></button></div><label>HOMEPAGE INTRO MESSAGE</label><textarea id="homeCopy" rows="2"></textarea><label>HOMEPAGE SLOGAN</label><input id="homeSloganEdit" placeholder="FIRE IN OUR HEARTS. ICE IN OUR VEINS."><button class="btn" style="margin-top:12px" onclick="saveHomeCopy()">SAVE HOMEPAGE TEXT & SLOGAN</button><p class="small">Updates appear on the homepage for all visitors.</p></div>
@@ -416,7 +546,7 @@ let data={members:load(KEYS.members,[]),scrims:load(KEYS.scrims,[]),news:load(KE
 // Keep existing local tournament data; only use empty values when no valid local data exists.
 if(!data.tournaments||!data.tournaments.sniper||!data.tournaments.smg){data.tournaments={sniper:emptyTournament(),smg:emptyTournament()}}
 let signedLeader='',tourneyTab='fixtures';function load(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('This browser storage is full. Remove large media uploads and try again.')}cloudWrite(k,v)}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function initials(n){return String(n).split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()}
-function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='tournaments')renderTournament();if(id==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));window.showPage=showPage;
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='tournaments')renderTournament();if(id==='guides')renderApprovedCommunityGuides();if(id==='weaponbracket'){renderWeaponBracket();renderWeaponBracketWinners()}if(id==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));window.showPage=showPage;
 async function login(){const n=document.getElementById('leaderLogin').value,p=document.getElementById('leaderPass').value,msg=document.getElementById('loginMessage');if(!cloudReady){msg.textContent='Cloud login is unavailable. Check Firebase setup.';msg.className='small error';return}if(!n||!LOGIN_EMAILS[n]){msg.textContent='Select a valid leadership account.';msg.className='small error';return}try{const cred=await auth.signInWithEmailAndPassword(LOGIN_EMAILS[n],p);if(cred.user.uid!==ROLE_UIDS[n]){await auth.signOut();throw new Error('This account does not match the selected leader.')}authUser=cred.user;signedLeader=n;document.getElementById('loginPanel').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('welcomeLeader').textContent=n+' // COMMAND ACCESS';document.getElementById('leaderPass').value='';applyPermissions();await loadCloudData();await loadLeaderProfiles();renderAdmin();await loadRecruitApplications();}catch(e){msg.textContent=e.code==='auth/invalid-credential'?'Leader name or password is incorrect.':(e.message||'Login failed.');msg.className='small error'}}
 
 // Public recruit form submits through the rate-limited callable; it never reads applications.
@@ -491,7 +621,7 @@ function renderLeadershipEditor(){const el=document.getElementById('leadershipEd
 function addLeadershipRole(){if(!requireLeader('leadership'))return;const n=document.getElementById('leadershipName').value.trim(),r=document.getElementById('leadershipTitle').value.trim();if(!n||!r)return alert('Enter both a leader name and role.');if(leadershipRoster.some(x=>x[0].toLowerCase()===n.toLowerCase()))return alert('That leader is already listed.');leadershipRoster.push([n,r]);save('nm2_leadership',leadershipRoster);document.getElementById('leadershipName').value='';document.getElementById('leadershipTitle').value='';renderLeadershipEditor();renderAll()}
 function editLeadershipRole(i){if(!requireLeader('leadership'))return;const r=prompt('Enter the new leadership role for '+leadershipRoster[i][0]+':',leadershipRoster[i][1]);if(r===null||!r.trim())return;leadershipRoster[i][1]=r.trim();save('nm2_leadership',leadershipRoster);renderLeadershipEditor();renderAll()}
 function removeLeadershipRole(i){if(!requireLeader('leadership')||!confirm('Remove '+leadershipRoster[i][0]+' from the public leadership roster?'))return;leadershipRoster.splice(i,1);save('nm2_leadership',leadershipRoster);renderLeadershipEditor();renderAll()}
-function renderAdmin(){if(!signedLeader)return;applyPermissions();const droneEdit=document.getElementById('droneMessagesEdit');if(droneEdit)droneEdit.value=(droneMessages||DEFAULT_DRONE_MESSAGES).join('\n');renderLeadershipEditor();renderAdminTournament();loadAdminVisitorComments();document.getElementById('adminMembers').innerHTML=data.members.map((m,i)=>`<div class="notice"><b>${esc(m.name)}</b> · ${esc(m.role)} <button class="btn danger" onclick="removeMember(${i})">REMOVE</button></div>`).join('')||'<p class="muted">No members added.</p>';document.getElementById('adminScrims').innerHTML=data.scrims.map((s,i)=>`<div class="notice"><b>${esc(s.clan)}</b> · ${esc(s.mode)} <button class="btn danger" onclick="removeScrim(${i})">REMOVE</button></div>`).join('');document.getElementById('adminNews').innerHTML=data.news.map((n,i)=>`<div class="notice"><b>${esc(n.title)}</b> <button class="btn danger" onclick="removeNews(${i})">REMOVE</button></div>`).join('');document.getElementById('adminMedia').innerHTML=data.media.map((m,i)=>`<div class="notice">${esc(m.title)} <button class="btn danger" onclick="removeMedia(${i})">REMOVE</button></div>`).join('')}
+function renderAdmin(){if(!signedLeader)return;applyPermissions();const droneEdit=document.getElementById('droneMessagesEdit');if(droneEdit)droneEdit.value=(droneMessages||DEFAULT_DRONE_MESSAGES).join('\n');renderLeadershipEditor();renderAdminTournament();loadAdminVisitorComments();loadAdminCommunityGuides();loadAdminWeaponBracket();document.getElementById('adminMembers').innerHTML=data.members.map((m,i)=>`<div class="notice"><b>${esc(m.name)}</b> · ${esc(m.role)} <button class="btn danger" onclick="removeMember(${i})">REMOVE</button></div>`).join('')||'<p class="muted">No members added.</p>';document.getElementById('adminScrims').innerHTML=data.scrims.map((s,i)=>`<div class="notice"><b>${esc(s.clan)}</b> · ${esc(s.mode)} <button class="btn danger" onclick="removeScrim(${i})">REMOVE</button></div>`).join('');document.getElementById('adminNews').innerHTML=data.news.map((n,i)=>`<div class="notice"><b>${esc(n.title)}</b> <button class="btn danger" onclick="removeNews(${i})">REMOVE</button></div>`).join('');document.getElementById('adminMedia').innerHTML=data.media.map((m,i)=>`<div class="notice">${esc(m.title)} <button class="btn danger" onclick="removeMedia(${i})">REMOVE</button></div>`).join('')}
 function setAdminPlayerOpen(i,isOpen){window.adminOpenPlayer=isOpen?i:null}
 function renderAdminTournament(){
  if(!signedLeader)return;
@@ -582,6 +712,79 @@ const visitorIdKey='nm2_visitor_id';
 function getVisitorId(){let id=localStorage.getItem(visitorIdKey);if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'v'+Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(visitorIdKey,id)}return id}
 let pageLiked=false;
 async function loadPageLikes(){if(!db)return;try{const snap=await db.collection('siteLikes').get();document.getElementById('pageLikeCount').textContent=snap.size;pageLiked=snap.docs.some(d=>d.id===getVisitorId());const b=document.getElementById('pageLikeButton');b.classList.toggle('liked',pageLiked);b.setAttribute('aria-pressed',String(pageLiked));document.getElementById('pageLikeLabel').textContent=pageLiked?'LIKED':'LIKE'}catch(e){console.warn('Likes unavailable',e);document.getElementById('pageLikeCount').textContent='—'}}
+
+// Community tips and loadouts are stored as pending until an authenticated leader approves them.
+async function submitCommunityGuide(event){
+  event.preventDefault();
+  const name=document.getElementById('communityGuideName').value.trim();
+  const type=document.getElementById('communityGuideType').value;
+  const title=document.getElementById('communityGuideTitle').value.trim();
+  const content=document.getElementById('communityGuideContent').value.trim();
+  const msg=document.getElementById('communityGuideMessage');
+  const btn=document.querySelector('#communityGuideForm button[type="submit"]');
+  if(!name||!title||!content)return;
+  if(!db){msg.textContent='Submissions are temporarily unavailable.';return;}
+  btn.disabled=true;msg.textContent='Sending to NO MERCY leaders for review…';
+  try{
+    await db.collection('communityGuides').add({
+      name:name.slice(0,40),type:type==='Loadout'?'Loadout':'Tip',
+      title:title.slice(0,80),content:content.slice(0,1500),
+      status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    document.getElementById('communityGuideForm').reset();
+    msg.textContent='Thank you! Your submission is waiting for leader approval.';
+    msg.className='small ok';
+  }catch(e){
+    console.error('Community guide submission failed:',e);
+    msg.textContent='Could not submit. Please try again later or contact NO MERCY.';
+    msg.className='small error';
+  }finally{btn.disabled=false;}
+}
+async function renderApprovedCommunityGuides(){
+  const root=document.getElementById('approvedCommunityGuides');if(!root)return;
+  if(!db){root.innerHTML='<p class="muted">Community submissions are temporarily unavailable.</p>';return;}
+  root.innerHTML='<p class="muted">Loading approved submissions…</p>';
+  try{
+    const snap=await db.collection('communityGuides').where('status','==','approved').orderBy('moderatedAt','desc').limit(50).get();
+    root.innerHTML=snap.empty?'<p class="muted">No community tips or loadouts have been approved yet. Be the first to contribute.</p>':
+      snap.docs.map(doc=>{const c=doc.data()||{};return `<article class="tile"><div class="num">${esc(c.type||'Community')}</div><h3>${esc(c.title||'Community submission')}</h3><p>${esc(c.content||'').replace(/\n/g,'<br>')}</p><p class="small">Shared by ${esc(c.name||'Community member')}</p></article>`}).join('');
+  }catch(e){console.warn('Approved community guides unavailable',e);root.innerHTML='<p class="small error">Could not load approved submissions. Check Firestore read rules and indexes.</p>';}
+}
+async function loadAdminCommunityGuides(){
+  const root=document.getElementById('adminCommunityGuides');if(!root||!signedLeader)return;
+  root.innerHTML='<p class="muted">Loading pending tips and loadouts…</p>';
+  try{
+    const snap=await db.collection('communityGuides').where('status','==','pending').orderBy('createdAt','desc').limit(100).get();
+    root.innerHTML=snap.empty?'<p class="muted">No community tips or loadouts waiting for approval.</p>':
+      snap.docs.map(doc=>{const c=doc.data()||{};return `<div class="comment-item"><span class="tag">${esc(c.type||'Submission')}</span><h3>${esc(c.title||'Untitled')}</h3><b>${esc(c.name||'Visitor')}</b><p>${esc(c.content||'').replace(/\n/g,'<br>')}</p><span class="small">Awaiting approval</span><div class="comment-actions"><button class="btn" onclick="moderateCommunityGuide('${doc.id}','approved')">APPROVE & PUBLISH</button><button class="btn danger" onclick="moderateCommunityGuide('${doc.id}','rejected')">REJECT</button></div></div>`}).join('');
+  }catch(e){console.warn('Pending community guides unavailable',e);root.innerHTML='<p class="small error">Could not load submissions. Check leader read permissions and Firestore indexes.</p>';}
+}
+async function moderateCommunityGuide(id,status){
+  if(!requireLeader('comments'))return;
+  if(!['approved','rejected'].includes(status))return;
+  try{
+    await db.collection('communityGuides').doc(id).update({
+      status,moderatedBy:authUser.uid,moderatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await loadAdminCommunityGuides();await renderApprovedCommunityGuides();
+  }catch(e){alert('Moderation failed. Check Firestore rules for verified-leader updates: '+e.message);}
+}
+
+
+// NO MERCY weapon bracket: visitor votes are stored separately from leader-confirmed winners.
+const weaponMatchups=[
+ {id:'r1m1',a:'AK117',b:'Kilo 141',category:'ASSAULT RIFLE'},
+ {id:'r1m2',a:'QQ9',b:'CBR4',category:'SUBMACHINE GUN'},
+ {id:'r1m3',a:'DL Q33',b:'Locus',category:'SNIPER RIFLE'},
+ {id:'r1m4',a:'KRM-262',b:'BY15',category:'SHOTGUN'}
+];
+function renderWeaponBracket(){const root=document.getElementById('weaponBracketMatches');if(!root)return;if(!db){root.innerHTML='<p class="small error">Voting is temporarily unavailable.</p>';return}root.innerHTML=weaponMatchups.map(m=>`<article class="tile"><span class="tag">${m.category}</span><h3>${m.a} <span style="color:var(--red2)">VS</span> ${m.b}</h3><div class="row"><button class="btn" onclick="voteWeapon('${m.id}','${m.a}')">VOTE ${m.a}</button><button class="btn secondary" onclick="voteWeapon('${m.id}','${m.b}')">VOTE ${m.b}</button></div><p id="weaponVotes-${m.id}" class="small">Loading votes…</p></article>`).join('');weaponMatchups.forEach(loadWeaponMatchVotes)}
+async function loadWeaponMatchVotes(m){const el=document.getElementById('weaponVotes-'+m.id);if(!el||!db)return;try{const snap=await db.collection('weaponBracketVotes').where('matchId','==',m.id).get();let a=0,b=0;snap.forEach(d=>{const v=d.data()||{};if(v.weapon===m.a)a++;if(v.weapon===m.b)b++});el.textContent=`COMMUNITY VOTES  •  ${m.a}: ${a}  |  ${m.b}: ${b}`}catch(e){el.textContent='Vote totals unavailable. Firestore read rules may need updating.'}}
+async function voteWeapon(matchId,weapon){if(!db)return alert('Voting is temporarily unavailable.');const m=weaponMatchups.find(x=>x.id===matchId);if(!m||![m.a,m.b].includes(weapon))return;const key='nm_weapon_vote_'+matchId;if(localStorage.getItem(key))return alert('You have already voted in this matchup on this device.');try{const id=getVisitorId()+'_'+matchId;await db.collection('weaponBracketVotes').doc(id).set({matchId,weapon,createdAt:firebase.firestore.FieldValue.serverTimestamp()});localStorage.setItem(key,weapon);await loadWeaponMatchVotes(m);alert('Vote submitted for '+weapon+'!')}catch(e){console.error(e);alert('Your vote could not be saved. Please try again.') }}
+async function renderWeaponBracketWinners(){const root=document.getElementById('weaponBracketWinners');if(!root||!db)return;try{const snap=await db.collection('weaponBracket').doc('round1').get();const data=snap.exists?snap.data():{};root.innerHTML=weaponMatchups.map(m=>`<article class="tile"><span class="tag">${m.category}</span><h3>${m.a} vs ${m.b}</h3><p class="${data[m.id]?'ok':'muted'}">${data[m.id]?'ADVANCING: '+esc(data[m.id]):'Awaiting leader decision'}</p></article>`).join('')}catch(e){root.innerHTML='<p class="small error">Leader decisions are not available yet.</p>'}}
+async function loadAdminWeaponBracket(){const root=document.getElementById('adminWeaponBracket');if(!root||!signedLeader)return;try{const state=await db.collection('weaponBracket').doc('round1').get(),winners=state.exists?state.data():{};let html='';for(const m of weaponMatchups){let snap=await db.collection('weaponBracketVotes').where('matchId','==',m.id).get(),a=0,b=0;snap.forEach(d=>{const v=d.data()||{};if(v.weapon===m.a)a++;if(v.weapon===m.b)b++});html+=`<div class="notice"><b>${m.category}: ${m.a} (${a}) vs ${m.b} (${b})</b><label>LEADER-SELECTED WINNER</label><select id="winner-${m.id}"><option value="">Not decided</option><option value="${m.a}" ${winners[m.id]===m.a?'selected':''}>${m.a}</option><option value="${m.b}" ${winners[m.id]===m.b?'selected':''}>${m.b}</option></select><button class="btn" style="margin-top:8px" onclick="saveWeaponBracketWinner('${m.id}')">PUBLISH WINNER</button></div>`}root.innerHTML=html}catch(e){root.innerHTML='<p class="small error">Could not load votes. Check Firestore rules and indexes.</p>'}}
+async function saveWeaponBracketWinner(matchId){if(!requireLeader('tournaments'))return;const m=weaponMatchups.find(x=>x.id===matchId),winner=document.getElementById('winner-'+matchId)?.value;if(!m||![m.a,m.b].includes(winner))return alert('Select a valid winner first.');try{await db.collection('weaponBracket').doc('round1').set({[matchId]:winner,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:authUser.uid},{merge:true});await renderWeaponBracketWinners();await loadAdminWeaponBracket();alert(winner+' has advanced!')}catch(e){alert('Could not publish winner. Firestore rules must allow verified leaders to update weaponBracket: '+e.message)}}
+
 async function togglePageLike(){if(!db)return alert('Likes are temporarily unavailable.');if(pageLiked)return;const b=document.getElementById('pageLikeButton'),id=getVisitorId();b.disabled=true;try{const ref=db.collection('siteLikes').doc(id),existing=await ref.get();if(!existing.exists){await ref.set({createdAt:firebase.firestore.FieldValue.serverTimestamp()})}await loadPageLikes()}catch(e){alert('Could not save your like. Please try again.');console.error('Visitor like failed:',e)}finally{b.disabled=false}}
 function renderApprovedVisitorComments(){const root=document.getElementById('approvedVisitorComments');if(!root)return;if(!db){root.innerHTML='<p class="muted">Comments are temporarily unavailable.</p>';return}db.collection('visitorComments').where('status','==','approved').orderBy('createdAt','desc').limit(50).get().then(snap=>{root.innerHTML=snap.empty?'<p class="muted">No approved comments yet. Be the first to leave a message.</p>':snap.docs.map(doc=>{const c=doc.data()||{};return `<div class="comment-item"><b>${esc(c.name||'Visitor')}</b><p>${esc(c.comment||'')}</p></div>`}).join('')}).catch(e=>{console.warn('Approved comments unavailable',e);root.innerHTML='<p class="small error">Comments could not be loaded. Firestore read rules or an index may need updating.</p>'})}
 async function submitVisitorComment(event){event.preventDefault();const name=document.getElementById('visitorCommentName').value.trim(),comment=document.getElementById('visitorCommentText').value.trim(),msg=document.getElementById('visitorCommentMessage'),btn=document.querySelector('#visitorCommentForm button[type="submit"]');if(!name||!comment)return; if(!db){msg.textContent='Comments are temporarily unavailable.';return}btn.disabled=true;msg.textContent='Sending for leader approval…';try{await db.collection('visitorComments').add({name:name.slice(0,40),comment:comment.slice(0,500),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById('visitorCommentText').value='';msg.textContent='Thank you! Your comment was sent to NO MERCY leaders for approval.';msg.className='small ok'}catch(e){console.error(e);msg.textContent='Could not submit. Firestore rules must allow a validated public pending comment.';msg.className='small error'}finally{btn.disabled=false}}
