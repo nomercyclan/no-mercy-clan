@@ -315,6 +315,30 @@ body[data-theme] .section-head{border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){#nmDroneCraft,#nmDroneCraft .rotor,#nmDroneCraft .redlight{animation:none!important}#nmDroneDock,#nmDroneBubble,#nmBatSignal{transition:none!important}}
 </style>
 
+<style id="nm-premium-cinematic-pass">
+/* NO MERCY premium tactical atmosphere — additive visual polish, no content or backend changes. */
+:root{--nm-glow:color-mix(in srgb,var(--red) 55%,transparent)}
+body{background-image:radial-gradient(ellipse at 15% 0%,color-mix(in srgb,var(--red) 12%,transparent),transparent 38%),radial-gradient(ellipse at 88% 24%,color-mix(in srgb,var(--ice) 9%,transparent),transparent 32%),linear-gradient(180deg,var(--bg),#05070a)!important}
+.topbar{box-shadow:0 8px 28px #0007,inset 0 -1px 0 color-mix(in srgb,var(--red) 28%,transparent)!important}
+.brand .crest{box-shadow:0 0 22px #e42d4345,0 0 0 4px #e42d4310;animation:nmCrestPulse 5s ease-in-out infinite}
+#home .hero{border-radius:9px!important;box-shadow:inset 0 0 0 1px #ffffff14,inset 0 -70px 100px #03060bc9,0 28px 80px #000b!important}
+#home .hero:before{background:linear-gradient(90deg,#03070bd9 0%,#03070b70 48%,#03070b12 100%),linear-gradient(0deg,#03070bbd,transparent 55%),radial-gradient(ellipse at 75% 18%,#ff42501e,transparent 45%)!important;animation:nmLightShift 12s ease-in-out infinite alternate}
+#home .hero:after{content:'NO MERCY'!important;right:2%!important;bottom:-.1em!important;font-size:clamp(130px,24vw,290px)!important;letter-spacing:.04em!important;color:#ffffff08!important;-webkit-text-stroke:1px #ffffff10!important}
+#home .hero .hero-copy{animation:nmHeroReveal .85s cubic-bezier(.2,.7,.2,1) both!important;border-left:3px solid var(--red2)!important;box-shadow:12px 0 36px #0002}
+#home .hero h1{text-shadow:0 4px 22px #000,0 0 45px #e42d4325!important}
+.btn{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;border-radius:4px!important}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 28px #e42d4340!important}
+.panel,.tile,.card,.member,.match,.stat,.media-item{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.panel:hover,.tile:hover,.card:hover,.member:hover,.match:hover{border-color:color-mix(in srgb,var(--red2) 55%,var(--line));box-shadow:0 15px 36px #0006,0 0 22px #e42d4310;transform:translateY(-2px)}
+.section-head{position:relative}.section-head:after{content:'';position:absolute;left:0;bottom:-1px;width:64px;height:2px;background:linear-gradient(90deg,var(--red2),transparent);box-shadow:0 0 12px var(--nm-glow)}
+.nav button{transition:background .18s,border-color .18s,color .18s,transform .18s!important;border-radius:4px!important}.nav button:hover{transform:translateY(-1px)}
+input,select,textarea{border-radius:5px!important;transition:border-color .18s,box-shadow .18s!important}input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #e42d4320!important}
+@keyframes nmHeroReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nmLightShift{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 0,18px -12px}}
+@keyframes nmCrestPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:650px){#home .hero{border-radius:6px!important}#home .hero:after{font-size:clamp(100px,28vw,180px)!important;right:-3%!important}.panel:hover,.tile:hover,.card:hover,.member:hover,.match:hover{transform:none}}
+</style>
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="weaponbracket">Weapon Bracket</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
@@ -963,5 +987,66 @@ if(auth){auth.onAuthStateChanged(async user=>{
     Contact Us
   </a>
 </div>
+
+
+<style id="nm-modern-refresh">
+/* NO MERCY visual refresh: presentation only; original content and app logic remain intact. */
+:root{--radius:14px;--surface:color-mix(in srgb,var(--panel) 94%,white 6%);--glow:color-mix(in srgb,var(--red2) 45%,transparent)}
+body{background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--red) 18%,transparent),transparent 38%),radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--ice) 12%,transparent),transparent 32%),linear-gradient(180deg,#05070bcc,#080b10ee),var(--nm-wallpaper,none);background-size:auto,auto,auto,cover;background-attachment:fixed}
+.topbar{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--red2) 38%,var(--line));box-shadow:0 8px 30px #0005}
+.crest{border-radius:12px;clip-path:none;box-shadow:0 0 25px var(--glow);transform:rotate(-3deg)}
+nav a,.nav a{border-radius:8px;padding:8px 10px;transition:background .2s,color .2s,transform .2s}
+nav a:hover,.nav a:hover{background:var(--panel2);color:var(--red2);transform:translateY(-1px)}
+.wrap{max-width:1320px;margin:auto;padding:22px 18px 65px}
+.hero{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--red2) 40%,var(--line));border-radius:20px;box-shadow:0 25px 70px #0007,inset 0 0 60px #ffffff05}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--red2) 10%,transparent),transparent 72%);animation:nm-sheen 9s ease-in-out infinite}
+@keyframes nm-sheen{0%,100%{transform:translateX(-18%)}50%{transform:translateX(18%)}}
+h1,h2,h3{letter-spacing:.025em;text-wrap:balance}h2{font-size:clamp(24px,3vw,34px)}
+.panel,.tile,.card,.member,.match,.stat{border-radius:var(--radius);background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,white 6%),color-mix(in srgb,var(--bg) 88%,var(--panel) 12%));border-color:color-mix(in srgb,var(--line) 78%,var(--red2) 22%);box-shadow:0 10px 28px #0004;transition:transform .22s,border-color .22s,box-shadow .22s}
+.tile:hover,.card:hover,.member:hover{transform:translateY(-3px);border-color:var(--red2);box-shadow:0 16px 35px #0006,0 0 18px var(--glow)}
+.btn,button{border-radius:9px;transition:transform .16s,filter .16s,box-shadow .16s}.btn:hover,button:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 5px 18px #0005}.btn:active,button:active{transform:translateY(0)}
+input,select,textarea{border-radius:9px;background:color-mix(in srgb,var(--bg) 78%,var(--panel) 22%);border-color:var(--line);padding:12px;color:var(--text)}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--red2) 45%,transparent);outline-offset:1px}
+.section-head{margin:34px 0 14px}.section-head h2{margin-bottom:5px}.tag,.eyebrow{border-radius:5px;letter-spacing:1.4px}
+#dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#dashboard>.panel:first-child,#dashboard>.section-head,#dashboard>details.admin-fold{grid-column:1/-1}
+#dashboard>.panel{min-width:0}
+.admin-fold{min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--panel) 70%,var(--bg));box-shadow:0 12px 30px #0004;scroll-margin-top:100px}
+.admin-fold>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--panel) 92%,var(--red) 8%),var(--bg));font:800 19px 'Barlow Condensed';letter-spacing:.8px;color:var(--text)}
+.admin-fold>summary::-webkit-details-marker{display:none}.admin-fold>summary:after{content:"＋";margin-left:auto;color:var(--red2);font-size:24px}.admin-fold[open]>summary:after{content:"−"}
+.admin-fold:has(>.panel.hidden){display:none}.admin-fold>summary:hover{color:var(--red2)}.admin-fold>.panel{border:0;border-radius:0;box-shadow:none;margin:0;padding:20px}
+#dashboard .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard input,#dashboard select,#dashboard textarea{width:100%;max-width:100%}#dashboard .row,#dashboard .admin-actions{flex-wrap:wrap}
+#leaders #leaderList{gap:16px}.leader-fold{border-radius:14px;transition:border-color .2s,transform .2s}.leader-fold:hover{border-color:var(--red2);transform:translateY(-2px)}
+body[data-theme="arctic"]{--red:#2789bd;--red2:#6bd7ff;--ice:#c6f2ff}
+body[data-theme="hellfire"]{--red:#e45a22;--red2:#ff9b3d;--ice:#e5c7a6}
+body[data-theme="nightraid"]{--red:#7546d8;--red2:#b18cff;--ice:#70d8ef}
+body[data-theme="nmlegacy"]{--red:#ed168d;--red2:#ff58b2;--ice:#85eaff}
+body[data-theme="christmas"]{--red:#c5223a;--red2:#ef5262;--ice:#b9f0df}
+body[data-theme="newyear"]{--red:#c49a3a;--red2:#ffe08a;--ice:#9bd9ff}
+body[data-theme="halloween"]{--red:#ef6b22;--red2:#ff9b39;--ice:#a8e35a}
+body[data-theme="valentine"]{--red:#d72e62;--red2:#ff75a4;--ice:#d5b7ca}
+body[data-theme="easter"]{--red:#9c72d5;--red2:#c7a5ff;--ice:#9ce2c1}
+body[data-theme="arctic"] .hero{box-shadow:0 0 40px #6bd7ff20}body[data-theme="hellfire"] .hero{box-shadow:0 0 40px #ff9b3920}body[data-theme="nightraid"] .hero{box-shadow:0 0 40px #b18cff20}
+@media(max-width:850px){#dashboard{grid-template-columns:1fr}#dashboard>.panel:first-child,#dashboard>.section-head,#dashboard>details.admin-fold{grid-column:1}.wrap{padding:14px 10px 45px}}
+@media(max-width:560px){#dashboard .formgrid{grid-template-columns:1fr}#dashboard .admin-fold>.panel{padding:14px}.admin-fold>summary{padding:14px;font-size:17px}.hero{border-radius:13px}.panel,.tile,.card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script id="nm-dashboard-folds">
+/* Turn existing leader editor sections into accessible expanding panels without changing their IDs or controls. */
+(function(){
+ function foldAdminSections(){
+  const dash=document.getElementById('dashboard');if(!dash||dash.dataset.foldsReady)return;dash.dataset.foldsReady='1';
+  const heads=[...dash.querySelectorAll(':scope > .section-head[data-admin-section]')];
+  heads.forEach(head=>{
+   const panel=head.nextElementSibling;if(!panel||!panel.classList.contains('panel')||panel.dataset.adminSection!==head.dataset.adminSection)return;
+   const details=document.createElement('details');details.className='admin-fold';details.dataset.adminSection=head.dataset.adminSection;
+   const summary=document.createElement('summary');summary.textContent=head.querySelector('h2')?.textContent||'Edit section';
+   const hint=head.querySelector('p')?.textContent;if(hint){const small=document.createElement('span');small.style.cssText='font:500 11px Inter,Arial,sans-serif;color:var(--muted);letter-spacing:0';small.textContent=' · '+hint;summary.appendChild(small)}
+   head.parentNode.insertBefore(details,head);details.appendChild(summary);details.appendChild(head);details.appendChild(panel);
+  });
+  const first=dash.querySelector('.admin-fold');if(first)first.open=true;
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foldAdminSections,{once:true});else foldAdminSections();
+})();
+</script>
 
 </body></html>
