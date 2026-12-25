@@ -1029,6 +1029,22 @@ body[data-theme="arctic"] .hero{box-shadow:0 0 40px #6bd7ff20}body[data-theme="h
 @media(max-width:850px){#dashboard{grid-template-columns:1fr}#dashboard>.panel:first-child,#dashboard>.section-head,#dashboard>details.admin-fold{grid-column:1}.wrap{padding:14px 10px 45px}}
 @media(max-width:560px){#dashboard .formgrid{grid-template-columns:1fr}#dashboard .admin-fold>.panel{padding:14px}.admin-fold>summary{padding:14px;font-size:17px}.hero{border-radius:13px}.panel,.tile,.card{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Active theme feedback + responsive two-column command editor polish */
+.theme-chip{border:1px solid var(--line);background:linear-gradient(145deg,var(--panel),var(--bg));color:var(--text);border-radius:12px;min-height:66px;transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.theme-chip:hover{transform:translateY(-2px);border-color:var(--red2);box-shadow:0 8px 22px #0005}
+.theme-chip.selected{border-color:var(--red2);background:linear-gradient(135deg,color-mix(in srgb,var(--red2) 20%,var(--panel)),var(--bg));box-shadow:inset 0 0 0 1px var(--red2),0 0 18px color-mix(in srgb,var(--red2) 22%,transparent)}
+.theme-chip.selected:after{content:"ACTIVE THEME";position:absolute;right:8px;bottom:7px;font:800 8px Inter,Arial,sans-serif;letter-spacing:1px;color:var(--red2)}
+.theme-chip:focus-visible,.admin-fold>summary:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+#dashboard>details.admin-fold{grid-column:auto;align-self:start}
+#dashboard>details.admin-fold[open]{grid-column:auto}
+#dashboard .admin-fold>.panel{display:block;min-width:0}
+#dashboard .admin-fold .formgrid{gap:12px;align-items:start}
+#dashboard .admin-fold label{display:block;margin:10px 0 6px}
+#dashboard .admin-fold .notice{overflow-wrap:anywhere}
+#dashboard .admin-fold .row>*{min-width:0}
+@media(max-width:850px){#dashboard>details.admin-fold,#dashboard>details.admin-fold[open]{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.theme-chip,.admin-fold,.admin-fold>summary{transition:none!important}}
 </style>
 <script id="nm-dashboard-folds">
 /* Turn existing leader editor sections into accessible expanding panels without changing their IDs or controls. */
