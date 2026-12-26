@@ -359,7 +359,7 @@ input,select,textarea{border-radius:5px!important;transition:border-color .18s,b
 @media(max-width:650px){#home .hero{border-radius:6px!important}#home .hero:after{font-size:clamp(100px,28vw,180px)!important;right:-3%!important}.panel:hover,.tile:hover,.card:hover,.member:hover,.match:hover{transform:none}}
 </style>
 </head><body>
-<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="codmresources">CODM Resources</button><button data-page="weaponbracket">Weapon Bracket</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
+<header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="codmresources">CODM Resources</button><button data-page="weaponbracket">Best Loadout Championship</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
 <section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div></div><div class="section-head"><h2>Clan operations</h2><p>One clan. One standard.</p></div><div class="grid"><div class="tile"><div class="num">01 //</div><h3>THE SQUAD</h3><p>Meet the players who represent NO MERCY.</p></div><div class="tile"><div class="num">02 //</div><h3>COMPETITION</h3><p>Championships, fixtures, scores and standings.</p></div><div class="tile"><div class="num">03 //</div><h3>WAR ROOM</h3><p>Scrims, matchups and clan results.</p></div><div class="tile"><div class="num">04 //</div><h3>MEDIA UNIT</h3><p>Photos, clips, posters and clan highlights.</p></div></div><div class="section-head"><h2>Latest announcements</h2><button class="btn ghost" onclick="showPage('announcements')">All notices</button></div><div id="homeNews" class="grid"></div><div class="section-head"><h2>NM Moments</h2><p>Latest clan photos & combat clips</p><button class="btn ghost" onclick="showPage('media')">Open media gallery</button></div><div id="homeMoments" class="media-grid"></div><div class="panel" style="margin-top:18px"><h2>Official clan TikTok</h2><p class="muted">Follow the NO MERCY action.</p><a class="btn" href="https://www.tiktok.com/@.oercyclan" target="_blank" rel="noopener">@.oercyclan ↗</a></div>
 <div class="cp-promo" aria-labelledby="carry1stPromoTitle">
@@ -514,12 +514,11 @@ input,select,textarea{border-radius:5px!important;transition:border-color .18s,b
 </section>
 
 <section id="weaponbracket" class="page">
- <div class="hero"><div class="hero-copy"><div class="eyebrow">// NO MERCY COMMUNITY EVENT</div><h1>WEAPON <span>BRACKET</span></h1><p>Choose your favourite CODM weapons, cast up to 10 votes for each gun in every matchup, and help decide who advances. Leaders confirm each winner.</p><div class="actions"><span class="tag">CALL OF DUTY: MOBILE</span><span class="tag">COMMUNITY VOTE</span></div></div></div>
- <div class="section-head"><h2>Round 1 // Choose your weapon</h2><p>Each visitor can cast up to 10 votes for each gun in each matchup.</p></div>
- <div id="weaponBracketMatches" class="grid"><p class="muted">Loading weapon matchups…</p></div>
- <div class="section-head"><h2>Next round // Leader decisions</h2><p>Winners are confirmed by NO MERCY leadership.</p></div>
- <div id="weaponBracketWinners" class="grid"><p class="muted">The leaders will publish the advancing weapons here.</p></div>
- <p class="small">Votes are community opinion, not an official weapon ranking. Weapon balance and availability can change between CODM seasons.</p>
+ <div class="hero"><div class="hero-copy"><div class="eyebrow">// NO MERCY COMMUNITY COMPETITION</div><h1>BEST <span>LOADOUT CHAMPIONSHIP</span></h1><p>Show the squad your strongest CODM build. Submit a screenshot or build your loadout here. Sniper and AR entries compete in separate divisions. Voting opens when NO MERCY leaders launch it.</p><div class="hero-actions"><button class="btn" onclick="document.getElementById('loadoutSubmit').scrollIntoView({behavior:'smooth'})">SUBMIT YOUR LOADOUT</button></div></div></div>
+ <div class="grid two"><article class="panel"><h2>SNIPER 1v1</h2><p class="small">Best sniper build showcase and community championship.</p><div id="sniperLoadoutStatus" class="notice">Submissions open • Voting not started</div></article><article class="panel"><h2>AR 1v1</h2><p class="small">Best assault rifle build showcase and community championship.</p><div id="arLoadoutStatus" class="notice">Submissions open • Voting not started</div></article></div>
+ <div class="section-head"><h2>Submit a loadout</h2><p>Upload a gunsmith screenshot (stored through the site's image uploader) or create your build using the form.</p></div>
+ <div class="panel" id="loadoutSubmit"><label>YOUR IGN<input id="loadoutIGN" maxlength="40" placeholder="Your in-game name"></label><label>DIVISION<select id="loadoutDivision"><option value="sniper">Sniper 1v1</option><option value="ar">AR 1v1</option></select></label><label>WEAPON<input id="loadoutWeapon" maxlength="60" placeholder="Weapon name (e.g. DL Q33 or Kilo 141)" required></label><label>SUBMISSION METHOD<select id="loadoutMethod" onchange="toggleLoadoutMethod()"><option value="builder">Create loadout on website</option><option value="screenshot">Upload screenshot</option></select></label><div id="loadoutBuilder"><label>Attachment 1<input id="loadoutA1" maxlength="80" placeholder="Attachment name"></label><label>Attachment 2<input id="loadoutA2" maxlength="80" placeholder="Attachment name"></label><label>Attachment 3<input id="loadoutA3" maxlength="80" placeholder="Attachment name"></label><label>Attachment 4<input id="loadoutA4" maxlength="80" placeholder="Attachment name"></label><label>Attachment 5<input id="loadoutA5" maxlength="80" placeholder="Attachment name"></label></div><div id="loadoutScreenshot" class="hidden"><label>GUNSMITH SCREENSHOT<input type="file" id="loadoutImage" accept="image/jpeg,image/png,image/webp"></label><img id="loadoutPreview" class="hidden" style="max-width:100%;max-height:280px;border-radius:12px" alt="Loadout screenshot preview"></div><label>WHY THIS BUILD WORKS (OPTIONAL)<textarea id="loadoutDescription" maxlength="500" placeholder="Share your playstyle or build tips"></textarea></label><button class="btn" onclick="submitLoadout()">SUBMIT LOADOUT FOR REVIEW</button><p id="loadoutSubmitStatus" class="small" aria-live="polite"></p><p class="small">Entries are submitted for leader review before appearing publicly. Voting is not active until leaders open a round.</p></div>
+ <div class="section-head"><h2>Community loadouts</h2><p>Approved builds • Vote for your favourite when voting is open.</p></div><div id="loadoutGallery" class="grid"><p class="muted">Loading approved loadouts…</p></div><p class="small">Community voting reflects player opinion, not an official CODM weapon ranking.</p>
 </section>
 
 <section id="members" class="page"><div class="section-head"><h2>Clan members</h2><p>Every name represents the squad.</p></div><div id="memberList" class="member-grid"></div></section>
@@ -564,7 +563,7 @@ input,select,textarea{border-radius:5px!important;transition:border-color .18s,b
 <div class="section-head" data-admin-section="news"><h2>Announcements</h2><p>Share important clan updates.</p></div><div class="panel" data-admin-section="news"><label>ANNOUNCEMENT TITLE</label><input id="newsTitle" placeholder="Important clan update"><label>MESSAGE</label><textarea id="newsBody" rows="3" placeholder="Write the announcement..."></textarea><button class="btn" style="margin-top:12px" onclick="addAnnouncement()">PUBLISH ANNOUNCEMENT</button><div id="adminNews" style="margin-top:14px"></div></div>
 <div class="section-head" data-admin-section="media"><h2>Photo & video uploads</h2><p>Upload a clip or image to the clan gallery.</p></div><div class="panel" data-admin-section="media"><label>MEDIA TITLE</label><input id="mediaTitle" placeholder="Scrim highlights / team photo"><label>CHOOSE PHOTO OR VIDEO</label><input id="mediaFile" type="file" accept="image/*,video/*"><p class="small">Photos and videos upload to the same Cloudinary account used for leadership profile pictures. Gallery entries are saved in Firebase and shared with visitors. Supported formats: JPG, PNG, WEBP, MP4 and WEBM.</p><button class="btn secondary" style="margin-top:12px" onclick="uploadMedia()">UPLOAD TO GALLERY</button><div id="adminMedia" style="margin-top:14px"></div></div>
 
-<div class="section-head" data-admin-section="tournaments"><h2>Weapon bracket control</h2><p>Create your own CODM matchups, upload weapon pictures, review votes and select who advances.</p></div><div class="panel" data-admin-section="tournaments"><h3>CREATE A WEAPON MATCHUP</h3><label for="weaponCategory">WEAPON CATEGORY</label><select id="weaponCategory"><option>ASSAULT RIFLE</option><option>SUBMACHINE GUN</option><option>SNIPER RIFLE</option><option>SHOTGUN</option><option>LIGHT MACHINE GUN</option><option>MARKSMAN RIFLE</option><option>PISTOL</option><option>MELEE</option></select><label for="weaponNameA">FIRST WEAPON</label><input id="weaponNameA" maxlength="40" placeholder="e.g. DR-H"><label for="weaponImageA">FIRST WEAPON PICTURE</label><input id="weaponImageA" type="file" accept="image/jpeg,image/png,image/webp"><label for="weaponNameB">SECOND WEAPON</label><input id="weaponNameB" maxlength="40" placeholder="e.g. Man-O-War"><label for="weaponImageB">SECOND WEAPON PICTURE</label><input id="weaponImageB" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" style="margin-top:12px" onclick="addWeaponMatchup()">UPLOAD PICTURES & ADD MATCHUP</button><p id="weaponEditorStatus" class="small" aria-live="polite"></p><div class="divider"></div><div id="adminWeaponBracket"><p class="small">Leader login required.</p></div><button class="btn secondary" onclick="loadAdminWeaponBracket()">REFRESH WEAPON VOTES</button></div>
+<div class="section-head" data-admin-section="tournaments"><h2>Best Loadout Championship control</h2><p>Moderate submissions and open or close community voting.</p></div><div class="panel" data-admin-section="tournaments"><label>DIVISION<select id="loadoutAdminDivision"><option value="sniper">Sniper 1v1</option><option value="ar">AR 1v1</option></select></label><label>CHAMPIONSHIP STATUS<select id="loadoutAdminStatus"><option value="submissions">Submissions open • Voting closed</option><option value="voting">Voting open</option><option value="closed">Championship closed</option></select></label><button class="btn secondary" onclick="saveLoadoutStatus()">SAVE CHAMPIONSHIP STATUS</button><button class="btn secondary" onclick="loadAdminLoadouts()">REFRESH SUBMISSIONS</button><div id="adminLoadouts" class="grid" style="margin-top:14px">Leader login required.</div></div><div class="panel" data-admin-section="tournaments"><h3>CREATE A WEAPON MATCHUP</h3><label for="weaponCategory">WEAPON CATEGORY</label><select id="weaponCategory"><option>ASSAULT RIFLE</option><option>SUBMACHINE GUN</option><option>SNIPER RIFLE</option><option>SHOTGUN</option><option>LIGHT MACHINE GUN</option><option>MARKSMAN RIFLE</option><option>PISTOL</option><option>MELEE</option></select><label for="weaponNameA">FIRST WEAPON</label><input id="weaponNameA" maxlength="40" placeholder="e.g. DR-H"><label for="weaponImageA">FIRST WEAPON PICTURE</label><input id="weaponImageA" type="file" accept="image/jpeg,image/png,image/webp"><label for="weaponNameB">SECOND WEAPON</label><input id="weaponNameB" maxlength="40" placeholder="e.g. Man-O-War"><label for="weaponImageB">SECOND WEAPON PICTURE</label><input id="weaponImageB" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn" style="margin-top:12px" onclick="addWeaponMatchup()">UPLOAD PICTURES & ADD MATCHUP</button><p id="weaponEditorStatus" class="small" aria-live="polite"></p><div class="divider"></div><div id="adminWeaponBracket"><p class="small">Leader login required.</p></div><button class="btn secondary" onclick="loadAdminWeaponBracket()">REFRESH WEAPON VOTES</button></div>
 <div class="section-head" data-admin-section="comments"><h2>Community tips & loadout approvals</h2><p>Review visitor submissions before they appear in CODM Guides.</p></div><div class="panel" data-admin-section="comments"><div id="adminCommunityGuides"><p class="muted">Pending tips and loadouts will appear here.</p></div></div>
 <div class="section-head" data-admin-section="comments"><h2>Visitor comment approvals</h2><p>Review messages before they appear publicly.</p></div><div class="panel" data-admin-section="comments"><div id="adminVisitorComments"><p class="muted">Pending comments will appear here.</p></div></div>
 <div class="section-head" data-admin-section="leadership"><h2>Leadership management</h2><p>Top leadership accounts only • manage displayed leadership roles.</p></div><div class="panel" data-admin-section="leadership"><div id="leadershipEditor"></div><div class="formgrid"><div><label>LEADER NAME</label><input id="leadershipName" placeholder="NM PLAYER"></div><div><label>LEADERSHIP ROLE</label><input id="leadershipTitle" placeholder="Co-Leader / Manager / Specialist"></div></div><button class="btn" style="margin-top:12px" onclick="addLeadershipRole()">ADD LEADERSHIP ROLE</button><p class="small">This edits the public leadership roster. Login privileges remain restricted to the six verified Firebase accounts and their assigned access.</p></div>
@@ -1105,6 +1104,88 @@ body[data-theme="arctic"] .hero{box-shadow:0 0 40px #6bd7ff20}body[data-theme="h
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foldAdminSections,{once:true});else foldAdminSections();
 })();
+
+const LOADOUT_COLLECTION='nmLoadoutEntries',LOADOUT_SETTINGS='nmLoadoutSettings';
+let loadoutStatus={sniper:'submissions',ar:'submissions'};
+function toggleLoadoutMethod(){const m=document.getElementById('loadoutMethod').value;document.getElementById('loadoutBuilder').classList.toggle('hidden',m!=='builder');document.getElementById('loadoutScreenshot').classList.toggle('hidden',m!=='screenshot')}
+document.getElementById('loadoutImage')?.addEventListener('change',e=>{const f=e.target.files[0],img=document.getElementById('loadoutPreview');if(f){img.src=URL.createObjectURL(f);img.classList.remove('hidden')}});
+async function loadLoadoutStatus(){try{if(db){const snap=await db.collection(LOADOUT_SETTINGS).doc('status').get();if(snap.exists)loadoutStatus={...loadoutStatus,...snap.data()}}}catch(e){console.warn('Loadout settings unavailable',e)}['sniper','ar'].forEach(d=>{const el=document.getElementById(d+'LoadoutStatus');if(el)el.textContent=loadoutStatus[d]==='voting'?'Voting OPEN • Vote for your favourite':loadoutStatus[d]==='closed'?'Championship closed':'Submissions open • Voting not started'});const a=document.getElementById('loadoutAdminStatus'),d=document.getElementById('loadoutAdminDivision');if(a&&d){a.value=loadoutStatus[d.value]||'submissions'}}
+async function submitLoadout(){
+ const status=document.getElementById('loadoutSubmitStatus'),
+ ign=document.getElementById('loadoutIGN').value.trim(),
+ division=document.getElementById('loadoutDivision').value,
+ weapon=document.getElementById('loadoutWeapon').value.trim(),
+ method=document.getElementById('loadoutMethod').value;
+ if(!ign||!weapon){status.textContent='Enter your IGN and weapon name.';return}
+ if(loadoutStatus[division]==='closed'||loadoutStatus[division]==='voting'){
+  status.textContent=loadoutStatus[division]==='voting'?'Voting is open; new entries are paused for this division.':'This championship is closed.';
+  return;
+ }
+ let attachments=[],imageUrl='';
+ if(method==='builder'){
+  attachments=['loadoutA1','loadoutA2','loadoutA3','loadoutA4','loadoutA5'].map(id=>document.getElementById(id).value.trim()).filter(Boolean);
+  if(!attachments.length){status.textContent='Add at least one attachment to your build.';return}
+ }else{
+  const f=document.getElementById('loadoutImage').files[0];
+  if(!f){status.textContent='Choose a screenshot first.';return}
+  if(!/^image\/(jpeg|png|webp)$/i.test(f.type)){status.textContent='Please choose a JPG, PNG or WEBP screenshot.';return}
+  if(f.size>5*1024*1024){status.textContent='Screenshot must be under 5 MB.';return}
+  if(!db){status.textContent='Connection unavailable. Please try again later.';return}
+  status.textContent='Uploading screenshot…';
+  try{const uploaded=await uploadToCloudinary(f,'clan-media');imageUrl=uploaded.secure_url;if(!imageUrl||!/^https:\/\//i.test(imageUrl))throw new Error('Secure image URL missing');}
+  catch(e){console.error(e);status.textContent='Screenshot upload failed: '+e.message;return}
+ }
+ if(!db){status.textContent='Connection unavailable. Please try again later.';return}
+ status.textContent='Saving submission…';
+ try{
+  await db.collection(LOADOUT_COLLECTION).add({
+   ign:ign.slice(0,40),division,weapon:weapon.slice(0,60),method,attachments,
+   imageUrl,description:document.getElementById('loadoutDescription').value.trim().slice(0,500),
+   approved:false,votes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  status.textContent='Submitted! Your loadout is waiting for leader approval.';
+  ['loadoutIGN','loadoutWeapon','loadoutA1','loadoutA2','loadoutA3','loadoutA4','loadoutA5','loadoutDescription'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('loadoutImage').value='';
+  document.getElementById('loadoutPreview').classList.add('hidden');
+  loadAdminLoadouts();
+ }catch(e){console.error(e);status.textContent='Submission could not be saved. Firebase permissions may need to be configured for loadout submissions.'}
+}
+async function loadLoadoutGallery(){
+ const el=document.getElementById('loadoutGallery');if(!el||!db)return;
+ try{
+  const snap=await db.collection(LOADOUT_COLLECTION).where('approved','==',true).get(),entries=[];
+  snap.forEach(d=>entries.push({id:d.id,...d.data()}));
+  entries.sort((a,b)=>(Number(b.votes)||0)-(Number(a.votes)||0));
+  const voted=JSON.parse(localStorage.getItem('nm_loadout_voted')||'{}');
+  el.innerHTML=entries.map(x=>{
+   const already=!!voted[x.id],isVoting=loadoutStatus[x.division]==='voting';
+   return `<article class="panel"><h3>${esc(x.ign||'Player')} • ${esc(x.division==='sniper'?'SNIPER 1v1':'AR 1v1')}</h3><p><b>${esc(x.weapon||'')}</b></p>${x.imageUrl?`<img src="${esc(x.imageUrl)}" alt="Loadout screenshot" style="width:100%;max-height:260px;object-fit:contain;border-radius:10px">`:''}<p class="small">${esc((x.attachments||[]).join(' • '))}</p><p>${esc(x.description||'')}</p><p class="small">Votes: ${Number(x.votes)||0}</p>${isVoting?(already?'<span class="small">You voted for this build on this browser.</span>':`<button class="btn" onclick="voteLoadout('${x.id}')">VOTE FOR THIS BUILD</button>`):'<span class="small">Voting not open</span>'}</article>`;
+  }).join('')||'<p class="muted">No approved loadouts yet.</p>';
+ }catch(e){el.innerHTML='<p class="muted">Loadouts could not be loaded. Firebase rules may need updating.</p>'}
+}
+async function voteLoadout(id){
+ if(!db)return;
+ const voted=JSON.parse(localStorage.getItem('nm_loadout_voted')||'{}');
+ if(voted[id])return alert('You have already voted for this build from this browser.');
+ try{
+  const ref=db.collection(LOADOUT_COLLECTION).doc(id);
+  await db.runTransaction(async tx=>{
+   const d=await tx.get(ref);
+   if(!d.exists||!d.data().approved)throw new Error('Entry unavailable');
+   const division=d.data().division;
+   if(loadoutStatus[division]!=='voting')throw new Error('Voting is not open for this division');
+   tx.update(ref,{votes:firebase.firestore.FieldValue.increment(1)});
+  });
+  voted[id]=true;localStorage.setItem('nm_loadout_voted',JSON.stringify(voted));
+  loadLoadoutGallery();
+ }catch(e){alert('Vote could not be saved: '+e.message+' Firebase rules must allow approved-entry vote updates while voting is open.')}
+}
+async function saveLoadoutStatus(){if(!requireLeader('tournaments'))return;const division=document.getElementById('loadoutAdminDivision').value,status=document.getElementById('loadoutAdminStatus').value;try{await db.collection(LOADOUT_SETTINGS).doc('status').set({[division]:status},{merge:true});loadLoadoutStatus();loadLoadoutGallery();alert('Championship status saved.')}catch(e){alert('Could not save status. Firebase rules may need to allow leader-only settings writes.')}}
+async function loadAdminLoadouts(){const el=document.getElementById('adminLoadouts');if(!el||!signedLeader){if(el)el.textContent='Leader login required.';return}try{const snap=await db.collection(LOADOUT_COLLECTION).where('approved','==',false).get();el.innerHTML='';snap.forEach(d=>{const x=d.data()||{},card=document.createElement('article');card.className='panel';card.innerHTML=`<h3>${esc(x.ign||'Player')} • ${esc(x.division||'')}</h3><p>${esc(x.weapon||'')}</p><p>${esc((x.attachments||[]).join(' • '))}</p>${x.imageUrl?`<img src="${esc(x.imageUrl)}" style="max-width:100%;max-height:200px" alt="Pending loadout screenshot">`:''}<button class="btn" onclick="approveLoadout('${d.id}')">APPROVE</button><button class="btn secondary" onclick="rejectLoadout('${d.id}')">REJECT</button>`;el.appendChild(card)});if(!el.children.length)el.textContent='No pending loadouts.'}catch(e){el.textContent='Could not load pending entries. Check Firebase rules.'}}
+async function approveLoadout(id){if(!requireLeader('tournaments'))return;try{await db.collection(LOADOUT_COLLECTION).doc(id).update({approved:true,approvedBy:signedLeader,approvedAt:firebase.firestore.FieldValue.serverTimestamp()});loadAdminLoadouts();loadLoadoutGallery()}catch(e){alert('Approval failed. Check Firebase rules.')}}
+async function rejectLoadout(id){if(!requireLeader('tournaments'))return;try{await db.collection(LOADOUT_COLLECTION).doc(id).delete();loadAdminLoadouts()}catch(e){alert('Removal failed. Check Firebase rules.')}}
+document.getElementById('loadoutAdminDivision')?.addEventListener('change',()=>{const d=document.getElementById('loadoutAdminDivision').value;document.getElementById('loadoutAdminStatus').value=loadoutStatus[d]||'submissions'});
+loadLoadoutStatus().then(loadLoadoutGallery);
 </script>
 
 </body></html>
