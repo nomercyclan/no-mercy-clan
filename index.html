@@ -1269,4 +1269,46 @@ loadLoadoutStatus().then(loadLoadoutGallery);
 })();
 </script>
 
+<style id="nm-real-codm-lobby-pass">
+/* Full game-lobby composition: retain the original site pages, forms, Firebase hooks and IDs. */
+:root{--nm-cyan:#76e5ff;--nm-red:#e72e45;--nm-gold:#f3c86a}
+body{background:#05080c!important;background-image:radial-gradient(ellipse at 50% 45%,#1a2a38 0,#0a1119 45%,#030507 100%)!important}
+.topbar{position:relative;background:linear-gradient(180deg,#05080cf2,#0a1119e8)!important;border-bottom:1px solid #76e5ff35!important;box-shadow:0 10px 35px #000a!important}
+.topbar:before{content:'MULTIPLAYER  /  NO MERCY OPERATIONS';display:block;text-align:center;padding:7px;font:800 10px 'Barlow Condensed';letter-spacing:3px;color:#76e5ff;background:#0a1720;border-bottom:1px solid #76e5ff22}
+.brand .crest{background:linear-gradient(145deg,#e82d45,#62121e)!important;border:1px solid #ff6378;box-shadow:0 0 18px #e72e4540!important}
+.brand strong{font-size:30px!important;letter-spacing:3px!important;text-shadow:0 0 20px #e72e4540}
+.status{border-color:#76e5ff55!important;color:#76e5ff!important;background:#0b1a23}
+.nav{max-width:none!important;justify-content:center;background:#05090de8;gap:4px!important}
+.nav button{border-radius:0!important;border-bottom:2px solid transparent!important;font-size:12px!important;letter-spacing:1.5px!important}
+.nav button.active,.nav button:hover{background:#12202b!important;border-bottom-color:#76e5ff!important;color:#fff!important}
+.wrap{max-width:1600px!important;padding:12px 16px 55px!important}
+#home .hero{height:min(76vh,850px);min-height:590px!important;display:grid!important;grid-template-columns:minmax(240px,28%) 1fr minmax(270px,30%);grid-template-areas:'copy stage hud';align-items:stretch!important;gap:10px;padding:20px!important;overflow:hidden;border:1px solid #76e5ff38!important;border-radius:3px!important;background:linear-gradient(90deg,#061019ee 0%,#07111bb9 28%,#07111b45 54%,#07111bc9 75%,#061019f2 100%),var(--nm-wallpaper,none),radial-gradient(ellipse at 50% 45%,#314657,#0b1118 72%)!important;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 100px #000b,0 18px 55px #0009!important;isolation:isolate}
+#home .hero:before{content:' ';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,#030609f2 0%,transparent 25%,transparent 72%,#03060980),repeating-linear-gradient(90deg,#76e5ff08 0 1px,transparent 1px 70px);}
+#home .hero:after{content:'LOBBY // 01';position:absolute;top:18px;right:22px;bottom:auto;z-index:2;font:900 11px 'Barlow Condensed';letter-spacing:4px;color:#76e5ff9c;-webkit-text-stroke:0;background:none}
+#home .hero .hero-copy{grid-area:copy;align-self:center;z-index:4;max-width:none!important;padding:20px 12px!important;border-left:3px solid #e72e45;background:linear-gradient(90deg,#05090de0,#05090d35);text-shadow:0 3px 12px #000}
+#home .hero .eyebrow{color:#76e5ff!important;font-size:11px!important;letter-spacing:2px!important}
+#home .hero h1{font-size:clamp(45px,6vw,85px)!important;line-height:.86!important;margin:14px 0!important;text-shadow:0 5px 24px #000!important}
+#home .hero h1 span{color:#e72e45!important}
+#home .hero p{display:block!important;font-size:13px!important;line-height:1.55!important;color:#d4e2ed!important}
+#home .hero #homeSlogan{font-size:10px!important;letter-spacing:1.6px!important;color:#76e5ff!important}
+#home .hero .actions{display:grid!important;gap:8px!important;margin-top:20px!important}
+#home .hero .actions .btn{width:100%;text-align:left;min-height:46px;border-radius:2px!important;clip-path:polygon(0 0,95% 0,100% 18%,100% 100%,5% 100%,0 82%);}
+#home .nm-lobby-hud{grid-area:hud;align-self:center;max-height:90%;width:100%;z-index:4;background:linear-gradient(160deg,#07111be8,#05090de8)!important;border:1px solid #76e5ff44!important;border-radius:2px!important;box-shadow:0 15px 40px #000b,inset 0 0 25px #76e5ff08!important;padding:13px!important;backdrop-filter:blur(8px)}
+.nm-hud-top{border-bottom:1px solid #76e5ff35!important;color:#76e5ff!important;font-size:10px!important;letter-spacing:1.4px!important;padding-bottom:10px!important}
+.nm-hud-item{border:1px solid #293b4b!important;background:linear-gradient(90deg,#0d1a25,#080e15)!important;border-radius:1px!important;padding:10px!important;margin:6px 0!important;clip-path:polygon(0 0,97% 0,100% 14%,100% 100%,3% 100%,0 85%)}
+.nm-hud-item:hover{border-color:#76e5ff!important;background:#142633!important}
+.nm-hud-icon{background:#132a37!important;border:1px solid #76e5ff55!important;color:#76e5ff!important;border-radius:2px!important}
+.nm-hud-item b{font-size:13px!important;letter-spacing:1.2px!important}.nm-hud-item small{font-size:9px!important;color:#91a6b8!important}.nm-hud-item em{color:#76e5ff!important}
+.nm-hud-foot{border-top:1px solid #76e5ff30!important;color:#849aaa!important;padding-top:9px!important}
+.nm-hud-foot button{background:#7b1727!important;border:1px solid #e72e45!important;border-radius:1px!important;color:white!important;padding:9px 12px!important}
+/* Reuse the site's animated tactical AI character as the lobby operator, then return it to its normal roaming size off-home. */
+body:has(#home.active) #nmPatrol{left:50%!important;bottom:8%!important;transform:translateX(-50%) scale(2.65)!important;transform-origin:bottom center!important;width:112px!important;height:160px!important;z-index:3!important;filter:drop-shadow(0 0 14px #76e5ff35) drop-shadow(0 18px 22px #000)!important}
+body:has(#home.active) #nmPatrol .nm-bubble{bottom:165px!important;min-width:220px!important;font-size:11px!important}
+body:has(#home.active) #nmPatrol:after{content:'NM PATROL // AI OPERATOR';position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font:900 9px 'Barlow Condensed';letter-spacing:2px;color:#76e5ff;text-shadow:0 2px 8px #000}
+body:has(#home.active) #home>.section-head,body:has(#home.active) #home>.grid,body:has(#home.active) #home>#homeNews,body:has(#home.active) #home>#homeMoments,body:has(#home.active) #home>.media-grid,body:has(#home.active) #home>.panel,body:has(#home.active) #home>.cp-promo{display:none!important}
+@media(max-width:900px){#home .hero{grid-template-columns:minmax(180px,30%) 1fr minmax(220px,32%);min-height:560px!important;height:72vh;padding:10px!important}.nm-hud-item{padding:8px!important}.nm-hud-item small{font-size:8px!important}}
+@media(max-width:650px){#home .hero{height:auto;min-height:calc(100svh - 190px)!important;grid-template-columns:1fr;grid-template-areas:'copy' 'hud';align-content:center;gap:12px;background-position:center!important;padding:12px!important}#home .hero .hero-copy{padding:12px!important;max-width:78%!important}#home .hero h1{font-size:58px!important}#home .hero p{font-size:11px!important}#home .hero .actions{display:flex!important;flex-wrap:wrap!important}#home .hero .actions .btn{width:auto!important;min-height:38px;padding:9px 11px!important;font-size:10px!important}#home .nm-lobby-hud{max-height:none;width:100%;padding:9px!important}#home .nm-hud-item{display:flex!important;padding:7px!important}#home .nm-hud-icon{width:26px!important;height:26px!important}body:has(#home.active) #nmPatrol{left:70%!important;bottom:32%!important;transform:translateX(-50%) scale(1.65)!important;width:88px!important;height:126px!important}body:has(#home.active) #nmPatrol:after{font-size:7px!important;bottom:-24px!important}}
+@media(prefers-reduced-motion:reduce){#home .hero:before{animation:none!important}}
+</style>
+
 </body></html>
