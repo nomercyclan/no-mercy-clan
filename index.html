@@ -508,10 +508,97 @@ footer{border-top:1px solid #83e7ff30!important;background:#05080d!important;col
 @media(prefers-reduced-motion:reduce){.nm-hud-item,.btn,.tile{transition:none!important}}
 </style>
 
+<style>
+/* NO MERCY // CINEMATIC SAFEHOUSE LOBBY REDESIGN */
+#home .hero{min-height:clamp(590px,72vh,790px)!important;display:grid!important;grid-template-columns:minmax(260px,.78fr) minmax(280px,.72fr)!important;align-items:center!important;gap:18px!important;padding:clamp(16px,2.5vw,34px)!important;isolation:isolate!important;background:radial-gradient(ellipse at 53% 48%,#34495b 0%,#182533 34%,#090e15 76%)!important;border:1px solid #a63a49!important;box-shadow:0 25px 80px #000b,inset 0 0 80px #70c9ff12!important}
+#home .hero:before{z-index:0!important;background:linear-gradient(90deg,#05090de8 0%,#05090d9c 34%,transparent 66%),linear-gradient(0deg,#030609c9,transparent 40%)!important}
+#home .hero:after{z-index:0!important;right:2%!important;bottom:-65px!important;color:#dceeff08!important}
+#home .battlefield-layer{opacity:.24!important;mix-blend-mode:screen!important;filter:saturate(.55) contrast(1.2)!important}
+#home .hero-copy{grid-column:1;grid-row:1;z-index:5!important;align-self:center!important;max-width:430px!important;background:linear-gradient(90deg,#060b12e8,#0b121b99)!important;border:1px solid #a4d8ef2b!important;border-left:3px solid #e13a50!important;padding:clamp(16px,2vw,26px)!important;box-shadow:0 18px 42px #0008!important;backdrop-filter:blur(8px)!important}
+#home .hero-copy h1{font-size:clamp(56px,7vw,92px)!important}
+#home .nm-lobby-hud{grid-column:2;grid-row:1;z-index:6!important;width:min(100%,390px)!important;justify-self:end!important;max-height:72vh!important;background:linear-gradient(145deg,#08121deF,#0a1019df)!important;border-color:#8dd9f477!important;box-shadow:0 18px 50px #000b,inset 0 0 35px #7acfff12!important}
+#home .nm-hud-item{padding:10px 12px!important}
+.nm-safehouse-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#08121a22,#05080c44 75%);perspective:900px}
+.nm-hangar-grid{position:absolute;inset:0;opacity:.2;background:linear-gradient(90deg,transparent 49.7%,#b4d8eb33 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#b4d8eb22 50%,transparent 50.3%);background-size:90px 90px;mask-image:linear-gradient(transparent,#000 35%,#000)}
+.nm-hangar-light{position:absolute;top:-8%;width:28%;height:100%;background:linear-gradient(90deg,transparent,#b2e8ff12,transparent);filter:blur(14px);transform:skewY(-12deg)}
+.nm-light-left{left:30%}.nm-light-right{right:26%;background:linear-gradient(90deg,transparent,#ef43521c,transparent)}
+.nm-hangar-label{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:800 9px 'Barlow Condensed';letter-spacing:4px;color:#a9d9ed88;white-space:nowrap}
+.nm-operator{position:absolute;left:48%;bottom:3%;width:clamp(190px,25vw,330px);height:82%;transform:translateX(-50%);filter:drop-shadow(0 20px 22px #000d);opacity:.98}
+.nm-operator:after{content:"";position:absolute;bottom:0;left:5%;width:90%;height:12%;background:radial-gradient(ellipse,#000c,transparent 70%)}
+.nm-operator-helmet{position:absolute;top:8%;left:33%;width:35%;height:18%;border-radius:48% 48% 35% 35%;background:linear-gradient(115deg,#78828a,#202a32 45%,#090f15 80%);border:3px solid #9aa6a944;box-shadow:inset -10px -5px 0 #0008,0 0 0 5px #111a}
+.nm-operator-helmet:before{content:"";position:absolute;left:-8%;top:55%;width:116%;height:25%;background:linear-gradient(#111923,#05090d);border:2px solid #a9c0cc66;transform:skewY(-5deg)}
+.nm-operator-helmet span{position:absolute;left:25%;top:64%;width:52%;height:7%;background:#e54a58;box-shadow:0 0 12px #ff3048}
+.nm-operator-neck{position:absolute;top:24%;left:44%;width:17%;height:8%;background:linear-gradient(90deg,#111a21,#6b6256,#111820)}
+.nm-operator-body{position:absolute;top:29%;left:17%;width:70%;height:42%;clip-path:polygon(22% 0,78% 0,100% 22%,88% 100%,12% 100%,0 22%);background:linear-gradient(100deg,#111a20,#56616a 32%,#222e37 56%,#0b1117);border:1px solid #9eabb355}
+.nm-operator-plate{position:absolute;left:24%;top:12%;width:53%;height:72%;background:linear-gradient(135deg,#63717a,#26323a 38%,#111a20);clip-path:polygon(10% 0,90% 0,100% 82%,50% 100%,0 82%);border:2px solid #9aabb344;box-shadow:inset 0 0 22px #000}
+.nm-operator-plate:after{content:"NM";position:absolute;top:36%;left:33%;font:900 28px 'Barlow Condensed';color:#e84b5d;text-shadow:0 0 10px #e33}
+.nm-operator-strap{position:absolute;z-index:2;left:49%;top:0;width:8%;height:100%;background:#111820;transform:rotate(9deg)}
+.nm-operator-arm{position:absolute;top:8%;width:25%;height:75%;background:linear-gradient(90deg,#151d24,#56616a,#18212a);border-radius:35%;z-index:3}
+.nm-operator-arm.left{left:-7%;transform:rotate(14deg)}.nm-operator-arm.right{right:-7%;transform:rotate(-15deg)}
+.nm-operator-belt{position:absolute;top:68%;left:22%;width:65%;height:8%;background:linear-gradient(#4d565a,#111820);border:2px solid #87949b55}
+.nm-operator-legs{position:absolute;top:73%;left:25%;width:60%;height:27%;display:flex;gap:8%;justify-content:center}
+.nm-operator-legs i,.nm-operator-legs b{display:block;width:42%;height:100%;background:linear-gradient(90deg,#10171d,#46515a 50%,#121a20);clip-path:polygon(8% 0,95% 0,82% 100%,0 100%);border:1px solid #aab4b433}
+.nm-operator-rifle{position:absolute;z-index:4;right:-3%;top:42%;width:65%;height:5%;background:linear-gradient(#87939a,#10171d 45%,#05090d);transform:rotate(-23deg);box-shadow:0 0 0 2px #000}
+.nm-operator-rifle:after{content:"";position:absolute;right:-10%;top:30%;width:35%;height:40%;background:#aab5ba}
+.nm-drone-scene{position:absolute;left:47%;top:13%;width:90px;height:45px;transform:translateX(-50%);filter:drop-shadow(0 0 14px #8adfff99);animation:nmDroneFloat 4s ease-in-out infinite}
+.nm-drone-scene:before,.nm-drone-scene:after{content:"";position:absolute;top:15px;width:42px;height:5px;background:#8ab6c7;border:1px solid #d3f6ff;box-shadow:0 0 12px #7ddcff}
+.nm-drone-scene:before{left:-13px;transform:rotate(-12deg)}.nm-drone-scene:after{right:-13px;transform:rotate(12deg)}
+.nm-drone-scene .drone-core{position:absolute;left:30px;top:7px;width:30px;height:27px;border-radius:40%;display:grid;place-items:center;background:linear-gradient(145deg,#e4f8ff,#253c4a 55%,#070d13);border:2px solid #a9eaff;color:#e44b5b}
+.nm-drone-scene i,.nm-drone-scene b{position:absolute;top:3px;width:27px;height:3px;background:#a6d9ec;box-shadow:0 0 8px #9deaff}
+.nm-drone-scene i{left:-13px}.nm-drone-scene b{right:-13px}
+@keyframes nmDroneFloat{0%,100%{margin-top:0;transform:translate(-50%,0)}50%{margin-top:-13px;transform:translate(-50%,0)}}
+.nm-safehouse-door-wrap{position:absolute;right:3%;bottom:9%;width:clamp(100px,13vw,160px);height:47%;pointer-events:auto}
+.nm-door-caption{text-align:center;color:#a8e6ff;font:800 9px 'Barlow Condensed';letter-spacing:2px;text-shadow:0 0 9px #5bdcff}
+.nm-ai-door{width:100%;height:88%;margin-top:7px;background:transparent;border:0;color:white;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
+.nm-door-frame{position:relative;display:block;width:78%;height:78%;border:5px solid #526d7b;background:linear-gradient(90deg,#071019,#193448 48%,#050a10);box-shadow:0 0 0 3px #111,0 0 25px #69d9ff88,inset 0 0 30px #60dfff44;clip-path:polygon(10% 0,90% 0,100% 9%,100% 100%,0 100%,0 9%)}
+.nm-door-seam{position:absolute;left:50%;top:0;height:100%;border-left:2px solid #b5eaff55}
+.nm-door-core{position:absolute;inset:35% 18%;display:grid;place-content:center;text-align:center;font:900 19px/.9 'Barlow Condensed';color:#e9faff;text-shadow:0 0 12px #75dfff}
+.nm-door-glow{position:absolute;inset:0;background:linear-gradient(110deg,transparent,#9ceaff22,transparent);animation:nmDoorPulse 3s ease-in-out infinite}
+@keyframes nmDoorPulse{50%{opacity:.25;transform:translateX(12px)}}
+.nm-ai-door>b{font:900 10px 'Barlow Condensed';letter-spacing:1px;color:#fff}.nm-ai-door>small{font:700 7px 'Barlow Condensed';color:#8bdcf5;letter-spacing:1px}
+.nm-armory-gate{pointer-events:auto;position:absolute;z-index:3;left:49%;bottom:3%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px;background:linear-gradient(90deg,#111923eF,#252e37ed);border:1px solid #d3a85a99;color:#fff;box-shadow:0 0 22px #e0ae4a22;cursor:pointer;clip-path:polygon(5% 0,95% 0,100% 22%,100% 100%,0 100%,0 22%)}
+.nm-armory-gate span{font:800 8px 'Barlow Condensed';letter-spacing:2px;color:#e6bd70}.nm-armory-gate b{font:900 13px 'Barlow Condensed';letter-spacing:1px}.nm-armory-gate small{font:700 8px 'Barlow Condensed';color:#b6c7d2}
+.nm-floor-mark{position:absolute;bottom:14px;left:16px;color:#b6d7e033;font:900 24px 'Barlow Condensed';letter-spacing:3px}
+@media(max-width:760px){
+ #home .hero{min-height:820px!important;grid-template-columns:1fr!important;grid-template-rows:auto 1fr!important;align-items:start!important;padding:12px!important;gap:10px!important}
+ #home .hero-copy{grid-column:1;grid-row:1;max-width:100%!important;padding:13px!important;background:linear-gradient(90deg,#060b12ed,#0b121bc9)!important}
+ #home .hero-copy h1{font-size:54px!important}
+ #home .nm-lobby-hud{grid-column:1;grid-row:2;justify-self:end!important;align-self:start!important;width:min(54%,300px)!important;max-height:490px!important;padding:8px!important}
+ #home .nm-hud-item{padding:7px!important;margin-top:5px!important;gap:6px!important}
+ #home .nm-hud-item small{font-size:9px!important}
+ .nm-operator{left:34%;bottom:4%;width:245px;height:48%;opacity:.92}
+ .nm-drone-scene{left:36%;top:44%}
+ .nm-safehouse-door-wrap{right:2%;bottom:5%;height:27%;width:105px}
+ .nm-armory-gate{left:36%;bottom:2%;padding:6px 9px}
+ .nm-armory-gate b{font-size:10px}
+ .nm-hangar-label{top:auto;bottom:1%;font-size:7px;letter-spacing:2px}
+}
+@media(max-width:390px){#home .nm-lobby-hud{width:58%!important}.nm-operator{left:30%;width:215px}.nm-armory-gate{left:31%}}
+</style>
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="codmresources">CODM Resources</button><button data-page="weaponbracket">Best Loadout Championship</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
-<section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div>
+<section id="home" class="page active"><div class="hero"><img id="homepageWallpaperImage" class="battlefield-layer" alt="NO MERCY battlefield wallpaper" aria-hidden="true"><div class="nm-safehouse-scene" aria-label="NO MERCY tactical safehouse lobby">
+  <div class="nm-hangar-grid"></div>
+  <div class="nm-hangar-light nm-light-left"></div><div class="nm-hangar-light nm-light-right"></div>
+  <div class="nm-hangar-label">NO MERCY // FORWARD OPERATIONS BASE</div>
+  <div class="nm-drone-scene" aria-hidden="true"><span class="drone-core">✦</span><i></i><b></b></div>
+  <div class="nm-operator" aria-hidden="true">
+    <div class="nm-operator-helmet"><span></span></div><div class="nm-operator-neck"></div>
+    <div class="nm-operator-body"><i class="nm-operator-strap"></i><i class="nm-operator-plate"></i><i class="nm-operator-arm left"></i><i class="nm-operator-arm right"></i></div>
+    <div class="nm-operator-belt"></div><div class="nm-operator-legs"><i></i><b></b></div>
+    <div class="nm-operator-rifle"></div>
+  </div>
+  <div class="nm-safehouse-door-wrap">
+    <div class="nm-door-caption">AI COMMAND ACCESS</div>
+    <button class="nm-ai-door" type="button" onclick="document.getElementById('nmPatrol')?.click()" aria-label="Open NM Drone AI command door">
+      <span class="nm-door-frame"><i class="nm-door-seam"></i><i class="nm-door-core">NM<br>AI</i><i class="nm-door-glow"></i></span>
+      <b>ENTER AI ROOM</b><small>DRONE ASSISTANT // ONLINE</small>
+    </button>
+  </div>
+  <button class="nm-armory-gate" type="button" onclick="showPage('tournaments')"><span>SAFEHOUSE ARMORY</span><b>LOADOUT CHAMPIONSHIP</b><small>ENTER WEAPON LAB ↗</small></button>
+  <div class="nm-floor-mark">NM // 01</div>
+</div><div class="hero-copy"><div class="eyebrow">// Elite clan network • established for battle</div><h1>NO <span>MERCY.</span></h1><p id="homeMessage">We don't wait for the fight. We bring it. One squad, one standard, zero mercy.</p><div class="eyebrow" id="homeSlogan">FIRE IN OUR HEARTS. ICE IN OUR VEINS.</div><div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('tournaments')">Enter Championship HQ</button><button class="btn secondary" onclick="showPage('members')">Meet the squad</button><button class="btn ghost" onclick="showPage('visitors')">Visitor Hub ♥</button></div></div>
 <div class="nm-lobby-hud" aria-label="No Mercy lobby quick menu">
   <div class="nm-hud-top"><span><i class="nm-online-dot"></i> NM DRONE AI <b>ONLINE</b></span><small>COMMAND LOBBY // 01</small></div>
   <button class="nm-hud-item" onclick="showPage('members')"><span class="nm-hud-icon">♟</span><span><b>THE SQUAD</b><small>Members & profiles</small></span><em>›</em></button>
