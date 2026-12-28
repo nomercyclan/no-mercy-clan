@@ -1188,4 +1188,54 @@ document.getElementById('loadoutAdminDivision')?.addEventListener('change',()=>{
 loadLoadoutStatus().then(loadLoadoutGallery);
 </script>
 
+
+<style>
+#nmAiLauncher{position:fixed;right:14px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;background:#0b1119;border:1px solid #e42d43;color:#fff;padding:10px 13px;border-radius:30px;box-shadow:0 0 22px #e42d4340;font:800 12px 'Barlow Condensed';letter-spacing:1px}
+#nmAiLauncher svg{width:42px;height:25px;filter:drop-shadow(0 0 5px #e42d43)}
+#nmAiPanel{position:fixed;right:14px;bottom:78px;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 110px));z-index:81;background:#0a1018;border:1px solid #e42d43;box-shadow:0 18px 50px #000b,0 0 25px #e42d4326;display:none;flex-direction:column;border-radius:12px;overflow:hidden;color:#f4f6f9}
+#nmAiPanel.open{display:flex}
+#nmAiHead{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(110deg,#29121a,#101923);border-bottom:1px solid #e42d43}
+#nmAiHead svg{width:54px;height:30px;flex:none}
+#nmAiHead strong{font:900 17px 'Barlow Condensed';letter-spacing:1px}
+#nmAiHead small{display:block;color:#69d6a2;font-size:10px;margin-top:3px}
+#nmAiClose{margin-left:auto;background:#18222d;border:1px solid #46586a;color:white;padding:6px 10px}
+#nmAiMsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+.nmAiMsg{max-width:88%;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.nmAiMsg.bot{align-self:flex-start;background:#17222d;border:1px solid #344252}
+.nmAiMsg.user{align-self:flex-end;background:#8f1d2d;border:1px solid #e42d43}
+#nmAiQuick{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px}
+#nmAiQuick button{background:#131d28;border:1px solid #435365;color:#dce5ee;padding:7px 9px;font-size:10px}
+#nmAiForm{display:flex;gap:7px;padding:10px;border-top:1px solid #344252}
+#nmAiInput{flex:1;min-width:0;padding:10px}
+#nmAiSend{background:#d92b42;border:1px solid #ff5367;color:white;font-weight:800;padding:0 13px}
+#nmAiSend:disabled{opacity:.5}
+@media(max-width:480px){#nmAiPanel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(470px,calc(100dvh - 90px))}#nmAiLauncher{right:8px;bottom:10px}}
+</style>
+<button id="nmAiLauncher" type="button" aria-expanded="false" aria-controls="nmAiPanel">
+ <span id="nmAiDroneIcon" aria-hidden="true">🚁</span> ASK THE NM DRONE AI
+</button>
+<section id="nmAiPanel" aria-label="No Mercy AI chatbot">
+ <header id="nmAiHead"><span id="nmAiHeadDrone">🚁</span><div><strong>NM DRONE AI</strong><small>AI COMMAND CENTRE • ONLINE</small></div><button id="nmAiClose" type="button" aria-label="Close chatbot">✕</button></header>
+ <div id="nmAiMsgs" aria-live="polite"><div class="nmAiMsg bot">Welcome to No Mercy, soldier! I'm the NM Drone AI. Ask me about the clan, recruitment, competitions, or CODM.</div></div>
+ <div id="nmAiQuick"><button type="button" data-prompt="How do I join No Mercy Clan?">JOIN THE CLAN</button><button type="button" data-prompt="Tell me about the competitions.">COMPETITIONS</button><button type="button" data-prompt="Where can I find CODM guides and loadouts?">CODM GUIDES</button></div>
+ <form id="nmAiForm"><input id="nmAiInput" maxlength="4000" placeholder="Message the drone AI…" autocomplete="off" required><button id="nmAiSend" type="submit">SEND</button></form>
+</section>
+<script id="nm-drone-ai-chat">
+(()=>{
+ const endpoint='https://no-mercy-ai.antonklop4717.workers.dev/';
+ const launcher=document.getElementById('nmAiLauncher'),panel=document.getElementById('nmAiPanel'),close=document.getElementById('nmAiClose'),msgs=document.getElementById('nmAiMsgs'),form=document.getElementById('nmAiForm'),input=document.getElementById('nmAiInput'),send=document.getElementById('nmAiSend');
+ if(!launcher||!panel||!form)return;
+ // Reuse the exact animated site's NM drone SVG as the AI's launcher/header artwork.
+ const craft=document.getElementById('nmDroneCraft');
+ if(craft){const clone=craft.cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('role');clone.removeAttribute('tabindex');clone.setAttribute('aria-hidden','true');document.getElementById('nmAiDroneIcon').replaceChildren(clone);document.getElementById('nmAiHeadDrone').replaceChildren(clone.cloneNode(true))}
+ function toggle(open){panel.classList.toggle('open',open);launcher.setAttribute('aria-expanded',String(open));if(open)input.focus()}
+ launcher.addEventListener('click',()=>toggle(!panel.classList.contains('open')));
+ close.addEventListener('click',()=>toggle(false));
+ function add(text,who){const d=document.createElement('div');d.className='nmAiMsg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+ async function ask(text){text=String(text||'').trim();if(!text)return;add(text,'user');input.value='';send.disabled=true;const wait=add('Drone AI connecting…','bot');try{const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const data=await res.json();if(!res.ok||data.success===false)throw new Error(data.error||'AI request failed');wait.textContent=data.reply||data.answer||data.response||data.message||'The AI returned an empty reply.'}catch(e){wait.textContent='Drone connection failed. Please try again in a moment.';console.error('NM Drone AI:',e)}finally{send.disabled=false;input.focus()}}
+ form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+ document.querySelectorAll('#nmAiQuick button').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));
+})();
+</script>
+
 </body></html>
