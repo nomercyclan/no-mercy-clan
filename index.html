@@ -1311,4 +1311,135 @@ body:has(#home.active) #home>.section-head,body:has(#home.active) #home>.grid,bo
 @media(prefers-reduced-motion:reduce){#home .hero:before{animation:none!important}}
 </style>
 
+
+<style id="nm-3d-mobile-and-music">
+/* NO MERCY 3D lobby atmosphere + mobile-friendly soundtrack controls */
+#home .hero{
+  perspective:1100px;transform-style:preserve-3d;
+  border-radius:10px;isolation:isolate;
+  box-shadow:inset 0 0 0 1px #ffffff12,inset 0 -35px 80px #0008,0 24px 65px #000b!important;
+}
+#home .hero .battlefield-layer{
+  transform:scale(1.08) translateZ(-45px)!important;
+  filter:saturate(1.16) contrast(1.1)!important;
+  transition:transform .35s ease,filter .35s ease;
+}
+#home .hero .hero-copy{
+  transform:translateZ(38px);
+  filter:drop-shadow(0 12px 18px #0008);
+}
+#home .hero:after{
+  transform:translateZ(65px) rotateY(-8deg);
+  text-shadow:0 18px 30px #0007;
+}
+#home .hero:before{
+  background:
+    radial-gradient(ellipse at 72% 35%,#77dfff24,transparent 28%),
+    linear-gradient(90deg,rgba(2,5,9,.58),rgba(2,5,9,.18) 48%,rgba(2,5,9,.05)),
+    linear-gradient(0deg,#02050955,transparent 50%)!important;
+}
+#nmMusicDock{
+  position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 78px);
+  z-index:90;width:min(260px,calc(100vw - 24px));
+  background:linear-gradient(145deg,#142331f2,#070c12f2);
+  border:1px solid #76dfff66;box-shadow:0 14px 38px #000b,0 0 22px #76dfff15;
+  backdrop-filter:blur(12px);padding:11px;border-radius:7px;color:#f4f8fb;
+}
+#nmMusicDock .nm-music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 11px 'Barlow Condensed';letter-spacing:1.5px;color:#9fe8ff}
+#nmMusicDock .nm-music-head button,#nmMusicDock button{
+  color:#eaf8ff;background:#14212d;border:1px solid #4b6a7b;padding:7px 9px;border-radius:4px;font:700 10px 'Barlow Condensed';letter-spacing:1px
+}
+#nmMusicDock select{margin-top:8px;padding:9px;font-size:12px}
+#nmMusicDock .nm-music-status{font-size:10px;color:#9aabb9;margin-top:7px;line-height:1.4}
+#nmMusicDock .nm-music-actions{display:flex;gap:7px;margin-top:8px}
+#nmMusicDock .nm-music-actions button{flex:1}
+#nmMusicDock .nm-music-actions button:first-child{background:#8e1d30;border-color:#ef4057}
+#nmMusicDock.minimized{width:auto;padding:7px}
+#nmMusicDock.minimized .nm-music-body{display:none}
+@media(max-width:600px){
+  #home .hero{perspective:850px!important;border-radius:7px!important}
+  #home .hero .battlefield-layer{transform:scale(1.055) translateZ(-20px)!important;object-position:55% center!important}
+  #home .hero .hero-copy{transform:translateZ(18px)!important;max-width:78%!important}
+  #home .hero:after{transform:translateZ(25px)!important}
+  #nmMusicDock{top:auto;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);width:min(230px,calc(100vw - 16px));}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .hero .battlefield-layer{transition:none!important}
+  #home .hero .hero-copy,#home .hero:after{transform:none!important}
+}
+</style>
+<div id="nmMusicDock" aria-label="NO MERCY lobby music controls">
+  <div class="nm-music-head"><span>♫ LOBBY AUDIO // NM</span><button type="button" id="nmMusicFold" aria-expanded="true">−</button></div>
+  <div class="nm-music-body">
+    <label for="nmMusicMode">BACKGROUND SOUND</label>
+    <select id="nmMusicMode">
+      <option value="off">Sound off</option>
+      <option value="tactical">Tactical ambience</option>
+      <option value="pulse">Battle pulse</option>
+      <option value="menu">Sci-fi lobby synth</option>
+    </select>
+    <div class="nm-music-status" id="nmMusicStatus">Choose a sound mode. Audio starts only after you tap Play.</div>
+    <div class="nm-music-actions"><button type="button" id="nmMusicPlay">▶ PLAY</button><button type="button" id="nmMusicStop">■ STOP</button></div>
+  </div>
+</div>
+<script id="nm-lobby-audio-script">
+(function(){
+  const dock=document.getElementById('nmMusicDock');
+  const mode=document.getElementById('nmMusicMode');
+  const play=document.getElementById('nmMusicPlay');
+  const stop=document.getElementById('nmMusicStop');
+  const status=document.getElementById('nmMusicStatus');
+  const fold=document.getElementById('nmMusicFold');
+  if(!dock||!mode||!play||!stop)return;
+  let ctx=null, master=null, timer=null, playing=false, step=0;
+  const names={off:'Sound off',tactical:'Tactical ambience',pulse:'Battle pulse',menu:'Sci-fi lobby synth'};
+  function tone(freq,duration,type='sine',gain=.025,when=0){
+    if(!ctx||!master)return;
+    const osc=ctx.createOscillator(),vol=ctx.createGain();
+    osc.type=type;osc.frequency.value=freq;
+    vol.gain.setValueAtTime(.0001,ctx.currentTime+when);
+    vol.gain.exponentialRampToValueAtTime(gain,ctx.currentTime+when+.04);
+    vol.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);
+    osc.connect(vol);vol.connect(master);osc.start(ctx.currentTime+when);osc.stop(ctx.currentTime+when+duration+.05);
+  }
+  function tick(){
+    if(!playing||!ctx)return;
+    step++;
+    if(mode.value==='tactical'){
+      if(step%5===0)tone(55+Math.random()*12,1.4,'sine',.035);
+      if(step%9===0)tone(180+Math.random()*70,.25,'triangle',.012);
+    }else if(mode.value==='pulse'){
+      tone(step%4===0?72:48,.22,'sine',step%4===0?.09:.035);
+      if(step%8===0)tone(420,.12,'triangle',.018);
+    }else if(mode.value==='menu'){
+      const notes=[220,277.18,329.63,440,329.63,277.18];
+      tone(notes[step%notes.length],1.1,'triangle',.025);
+      if(step%3===0)tone(notes[(step+2)%notes.length]*2,.6,'sine',.012,.12);
+    }
+  }
+  function start(){
+    if(mode.value==='off'){status.textContent='Sound is off. Select a mode first.';return;}
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext){status.textContent='This browser does not support generated audio.';return;}
+    if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.48;master.connect(ctx.destination);}
+    ctx.resume().then(()=>{
+      if(timer)clearInterval(timer);
+      playing=true;step=0;tick();timer=setInterval(tick,mode.value==='pulse'?420:850);
+      status.textContent=names[mode.value]+' playing • generated sound, no music file needed';
+      play.textContent='Ⅱ PAUSE';
+    });
+  }
+  function halt(){
+    playing=false;if(timer){clearInterval(timer);timer=null;}
+    if(master&&ctx)master.gain.setTargetAtTime(.0001,ctx.currentTime,.04);
+    play.textContent='▶ PLAY';status.textContent='Audio stopped.';
+  }
+  play.addEventListener('click',()=>{if(playing){halt();}else{if(master&&ctx)master.gain.setTargetAtTime(.48,ctx.currentTime,.08);start();}});
+  stop.addEventListener('click',halt);
+  mode.addEventListener('change',()=>{if(mode.value==='off'){halt();status.textContent='Sound off.';}else{status.textContent=names[mode.value]+' selected. Tap Play to start.';if(playing)start();}});
+  fold.addEventListener('click',()=>{dock.classList.toggle('minimized');fold.textContent=dock.classList.contains('minimized')?'+':'−';fold.setAttribute('aria-expanded',String(!dock.classList.contains('minimized')));});
+  window.addEventListener('pagehide',halt);
+})();
+</script>
+
 </body></html>
