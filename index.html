@@ -400,6 +400,54 @@ input,select,textarea{border-radius:5px!important;transition:border-color .18s,b
 (function(){var layer=document.getElementById('nm-lobby-welcome'),btn=document.getElementById('nm-lobby-enter');if(btn&&layer){btn.addEventListener('click',function(){layer.style.opacity='0';layer.style.transition='opacity .35s ease';setTimeout(function(){layer.remove();},360);});}})();
 </script>
 
+
+<style id="nm-game-world-redesign">
+:root{--bg:#05070a;--panel:#0b1118;--panel2:#131d27;--line:#394958;--red:#df2339;--red2:#ff5265;--ice:#a9e8f5;--gold:#e8b65c}
+html{scroll-behavior:smooth}body{background:#05070a!important;background-image:radial-gradient(ellipse at 50% 0%,#1a2935 0,#070b10 48%,#030406 100%),var(--nm-wallpaper,none)!important;color:#eef3f8;letter-spacing:.015em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,#0008,transparent 15%,transparent 85%,#0008),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 5px)}
+.topbar,.wrap,footer,#nmAiPanel,#nmAudioPanel{position:relative;z-index:1}
+.topbar{background:linear-gradient(180deg,#05080cf5,#0a1118ed)!important;border-bottom:1px solid #e42d4360!important;box-shadow:0 8px 35px #000b}
+.top{max-width:1600px!important;padding:12px 22px!important}.crest{box-shadow:0 0 25px #e42d4355;border:1px solid #ff7b8b}
+.brand strong{font-size:30px!important;letter-spacing:3px!important;text-shadow:0 0 18px #e42d4350}
+.status{background:#101b25!important;border-color:#9edff266!important}
+.nav{max-width:1600px!important;padding:0 18px 10px!important;gap:5px!important}
+.nav button{border:1px solid #ffffff12!important;background:#101720!important;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,6% 100%,0 75%);padding:12px 15px!important;color:#cbd4dc!important}
+.nav button.active,.nav button:hover{background:linear-gradient(135deg,#a6192b,#e42d43)!important;border-color:#ff6578!important;box-shadow:0 0 18px #e42d4333}
+.wrap{max-width:1600px!important;padding:24px clamp(12px,2.5vw,38px) 80px!important}
+.hero{min-height:min(75vh,720px)!important;padding:clamp(18px,3vw,48px)!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,390px)!important;align-items:center!important;gap:25px!important;border:1px solid #9b3448!important;background:linear-gradient(100deg,#050910e8 0%,#0a1218b8 48%,#1a1019b8 100%),radial-gradient(ellipse at 75% 50%,#33434d 0,#101820 50%,#05070a 100%)!important;box-shadow:inset 0 0 70px #000b,0 25px 70px #000b!important}
+.hero h1{font-size:clamp(58px,10vw,145px)!important;text-shadow:0 5px 35px #000}
+.hero p{font-size:clamp(14px,1.3vw,18px)!important}
+.nm-lobby-hud{position:relative!important;right:auto!important;top:auto!important;width:100%!important;max-width:none!important;transform:none!important;background:linear-gradient(145deg,#0b131beF,#05080df2)!important;border:1px solid #60717f!important;box-shadow:0 0 40px #000b,inset 0 0 20px #ffffff08!important}
+.nm-hud-top{background:#121e29!important;border-bottom:1px solid #e42d4355!important}
+.nm-hud-item{background:linear-gradient(90deg,#111a23,#080d13)!important;border-bottom:1px solid #ffffff12!important;min-height:58px!important}
+.nm-hud-item:hover{background:linear-gradient(90deg,#40131d,#121a23)!important;transform:translateX(3px)}
+.nm-hud-item b{font-size:16px!important;letter-spacing:1px}
+.nm-hud-foot{background:#080c11!important}
+.section-head{border-bottom:1px solid #e42d4355!important;margin-top:38px!important}
+.section-head h2,h2{font-family:'Barlow Condensed',Impact,sans-serif!important;text-transform:uppercase!important;letter-spacing:1.5px!important}
+.tile,.panel,.card,.form-card,.leader-card,.member-card{background:linear-gradient(145deg,#121b25f5,#080d13f5)!important;border:1px solid #3a4b5a!important;box-shadow:inset 0 1px #ffffff0a,0 12px 28px #0007!important}
+.tile{position:relative;overflow:hidden}.tile:after{content:"";position:absolute;right:-20px;bottom:-20px;width:90px;height:90px;border:1px solid #e42d4328;transform:rotate(45deg)}
+.btn{background:linear-gradient(135deg,#a6192b,#e42d43)!important;border:1px solid #ff6b7d!important;box-shadow:0 4px 18px #e42d4325!important;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.btn.secondary,.btn.ghost{background:#111b25!important;border-color:#61717f!important}
+.page{min-height:65vh}
+#weaponbracket,#tournaments,#scrims,#media,#members,#leaders,#admin{position:relative}
+#weaponbracket:before,#tournaments:before,#scrims:before,#media:before,#members:before,#leaders:before{content:"SAFE HOUSE // NO MERCY OPERATIONS";display:block;padding:12px 16px;margin:0 0 20px;border:1px solid #5b6b78;background:linear-gradient(90deg,#17232d,#090e14);color:#9edff2;font:800 13px 'Barlow Condensed';letter-spacing:3px}
+#weaponbracket:before{content:"ARMORY SAFE HOUSE // LOADOUT & GUNSMITH"}
+#tournaments:before{content:"TACTICAL SAFE HOUSE // CHAMPIONSHIP COMMAND"}
+#scrims:before{content:"WAR ROOM SAFE HOUSE // SCRIM OPERATIONS"}
+#members:before{content:"SQUAD SAFE HOUSE // OPERATORS & PERSONNEL"}
+#media:before{content:"INTEL ROOM // COMBAT MEDIA"}
+#leaders:before{content:"COMMAND HQ // LEADERSHIP"}
+#admin:before{content:"SECURE COMMAND TERMINAL // LEADER ACCESS"}
+input,select,textarea{background:#070c12!important;color:#f3f6fa!important;border:1px solid #435464!important}
+button, a{transition:filter .15s,transform .15s}
+button:active{transform:scale(.98)}
+#nm-lobby-welcome{background:radial-gradient(ellipse at 50% 30%,#243744,#070a10 65%,#020304)!important;z-index:99999}
+#nm-lobby-welcome .nm-welcome-card{border:1px solid #e42d4366!important;background:linear-gradient(145deg,#121c26f5,#05080cf5)!important;box-shadow:0 0 70px #000,0 0 35px #e42d4320!important}
+#nm-lobby-welcome h1{font-family:'Barlow Condensed',Impact,sans-serif!important;text-transform:uppercase!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr!important;min-height:auto!important}.nm-lobby-hud{max-width:100%!important}.nav{padding-bottom:8px!important}.wrap{padding:14px 10px 60px!important}}
+@media(orientation:landscape) and (max-height:600px){.hero{min-height:calc(100vh - 150px)!important}.hero h1{font-size:clamp(50px,10vh,90px)!important}.top{padding:8px 14px!important}.nav button{padding:8px 11px!important}}
+</style>
 </head><body>
 <header class="topbar"><div class="top"><div class="brand"><div class="crest">NM</div><div><strong>NO MERCY</strong><small>CALL OF DUTY: MOBILE // CLAN COMMAND CENTRE</small></div></div><div class="status">PLAY • FIGHT • WIN</div></div><nav class="nav" id="nav"><button class="active" data-page="home">Home</button><button data-page="guides">CODM Guides</button><button data-page="codmresources">CODM Resources</button><button data-page="weaponbracket">Best Loadout Championship</button><button data-page="members">Members</button><button data-page="tournaments">Championships</button><button data-page="scrims">Scrims</button><button data-page="media">Media</button><button data-page="tiktok">TikTok</button><button data-page="visitors">Visitors</button><button data-page="announcements">Announcements</button><button data-page="leaders">Leadership</button><button data-page="recruitment">Recruitment</button><button data-page="admin">Leader Login</button></nav></header>
 <main class="wrap">
@@ -1462,6 +1510,55 @@ body:has(#home.active) #home>.section-head,body:has(#home.active) #home>.grid,bo
   mode.addEventListener('change',()=>{if(mode.value==='off'){halt();status.textContent='Sound off.';}else{status.textContent=names[mode.value]+' selected. Tap Play to start.';if(playing)start();}});
   fold.addEventListener('click',()=>{dock.classList.toggle('minimized');fold.textContent=dock.classList.contains('minimized')?'+':'−';fold.setAttribute('aria-expanded',String(!dock.classList.contains('minimized')));});
   window.addEventListener('pagehide',halt);
+})();
+</script>
+
+<style id="nm-immersive-safehouse-pass">
+/* Immersive CODM-inspired room environments: additive skin, original data/forms/scripts preserved. */
+:root{--room-cyan:#83d8ef;--room-red:#e52d45;--room-gold:#f0bd62}
+body{perspective:1400px}
+.page{animation:nmRoomEnter .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nmRoomEnter{from{opacity:.45;transform:translateY(16px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.hero{position:relative;isolation:isolate;overflow:hidden!important;background:radial-gradient(ellipse at 72% 45%,#40515d 0,#1b2934 24%,#0b1119 57%,#030609 100%)!important}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.7;background:linear-gradient(90deg,#02050bf5 0%,#02050b9c 35%,transparent 75%),repeating-linear-gradient(90deg,transparent 0 9%,#9bd9ed08 9.1% 9.3%),linear-gradient(180deg,#9bd9ed13,transparent 38%,#000b 100%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.hero:after{content:"TACTICAL DEPLOYMENT BAY  //  NO MERCY OPERATIONS";position:absolute;right:clamp(12px,3vw,40px);bottom:16px;color:#a9e8f577;font:700 10px monospace;letter-spacing:3px;z-index:0}
+.hero-copy{position:relative;z-index:2}.hero .battlefield-layer{filter:saturate(.7) contrast(1.1);opacity:.35}
+.nm-lobby-hud{position:relative;overflow:hidden!important;transform:translateZ(25px);border-radius:2px!important}
+.nm-lobby-hud:before{content:"TACTICAL DISPLAY // LIVE";display:block;color:#83d8ef;font:700 9px monospace;letter-spacing:2px;padding:0 0 9px;border-bottom:1px solid #83d8ef22;margin-bottom:8px}
+.nm-hud-item{clip-path:polygon(0 0,97% 0,100% 16%,100% 100%,3% 100%,0 84%);}
+/* Safe-house room scene panels */
+#weaponbracket,#tournaments,#scrims,#media,#members,#leaders,#admin{isolation:isolate;overflow:hidden}
+#weaponbracket:after,#tournaments:after,#scrims:after,#media:after,#members:after,#leaders:after{content:"";display:block;pointer-events:none;position:absolute;z-index:-1;top:0;right:0;width:100%;height:360px;opacity:.36;background:radial-gradient(ellipse at 78% 15%,#82d8ef44,transparent 42%),linear-gradient(180deg,#14212d99,transparent);}
+#weaponbracket:before,#tournaments:before,#scrims:before,#media:before,#members:before,#leaders:before{position:relative;z-index:1;min-height:45px;display:flex;align-items:center;box-shadow:0 0 35px #0008,inset 0 1px #ffffff14;border-left:4px solid var(--room-cyan);background:linear-gradient(90deg,#182a38f5,#0a1018f2 65%,#121c26f2);}
+#weaponbracket:before{border-left-color:#e5b45b;background:linear-gradient(90deg,#302416,#0a1018 65%,#171b20);}
+#tournaments:before{border-left-color:#e52d45;background:linear-gradient(90deg,#32131b,#0a1018 65%,#171b20);}
+#scrims:before{border-left-color:#ff744d}
+#members:before{border-left-color:#83d8ef}
+#media:before{border-left-color:#a98cff}
+#leaders:before{border-left-color:#f0bd62}
+/* Armory racks / command table / briefing room depth */
+#weaponbracket{background-image:linear-gradient(180deg,#090c11d9,#05080bf7),repeating-linear-gradient(90deg,#9db3c20a 0 2px,transparent 2px 80px)!important}
+#weaponbracket .panel,#weaponbracket .card{border-color:#665237!important;background:linear-gradient(145deg,#201b14f5,#090c11f8)!important}
+#tournaments{background-image:radial-gradient(ellipse at 50% 0,#3d1720aa,transparent 50%),linear-gradient(180deg,#080b11,#050609)!important}
+#tournaments .panel,#tournaments .card{border-color:#66313c!important;background:linear-gradient(145deg,#21141b,#090c11)!important}
+#scrims{background-image:radial-gradient(ellipse at 75% 0,#321c16aa,transparent 48%),linear-gradient(180deg,#080b11,#050609)!important}
+#members{background-image:radial-gradient(ellipse at 50% 0,#12303baa,transparent 48%),linear-gradient(180deg,#080b11,#050609)!important}
+#media{background-image:radial-gradient(ellipse at 50% 0,#281b3aaa,transparent 48%),linear-gradient(180deg,#080b11,#050609)!important}
+#leaders{background-image:radial-gradient(ellipse at 50% 0,#382b16aa,transparent 48%),linear-gradient(180deg,#080b11,#050609)!important}
+/* Tactical labels and depth */
+.panel,.form-card,.tile,.card{border-radius:2px!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.section-head h2{letter-spacing:3px!important;text-shadow:0 0 20px #83d8ef22}
+#nm-lobby-welcome .nm-welcome-card{position:relative;overflow:hidden;clip-path:polygon(0 0,96% 0,100% 7%,100% 100%,4% 100%,0 94%)}
+#nm-lobby-welcome .nm-welcome-card:after{content:"NO MERCY // DEPLOYMENT SYSTEM";display:block;margin-top:16px;padding-top:10px;border-top:1px solid #83d8ef33;color:#83d8ef;font:700 9px monospace;letter-spacing:3px}
+@media(max-width:700px){#weaponbracket:before,#tournaments:before,#scrims:before,#media:before,#members:before,#leaders:before{font-size:11px;letter-spacing:1.5px;padding:10px}.hero:after{font-size:8px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.page{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script id="nm-safehouse-room-labels">
+(function(){
+ const roomCopy={weaponbracket:['ARMORY SAFE HOUSE','Weapon bench • Gunsmith builds • Community votes'],tournaments:['CHAMPIONSHIP SAFE HOUSE','Briefing table • Tournament roster • Fixtures & standings'],scrims:['WAR ROOM','Match planning • Scrim reports • Results'],members:['OPERATOR BARRACKS','Personnel files • Clan operators • Profiles'],media:['INTEL & RECON ROOM','Combat footage • Clan highlights • Media archive'],leaders:['COMMAND HQ','Leadership roster • Clan command'],admin:['SECURE COMMAND TERMINAL','Restricted leadership access']};
+ Object.keys(roomCopy).forEach(id=>{const el=document.getElementById(id);if(!el)return;el.setAttribute('data-room-title',roomCopy[id][0]);el.setAttribute('data-room-subtitle',roomCopy[id][1]);});
+ // Keep existing page switching and Firebase flows intact; add a soft cinematic transition only.
+ const original=window.showPage;if(typeof original==='function'&&!original.__nmRoomWrapped){window.showPage=function(name){document.body.classList.add('nm-room-transition');const result=original.apply(this,arguments);setTimeout(()=>document.body.classList.remove('nm-room-transition'),500);return result;};window.showPage.__nmRoomWrapped=true;}
 })();
 </script>
 
